@@ -56,66 +56,74 @@ The following example reads 1D barcodes from `barcodes.png` and prints the avail
 
 ```java
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.util.Log;
+@RunWith(AndroidJUnit4.class)
+public class Iso15416QualityExample
+{
+    private static final String TAG = "Iso15416QualityTest";
 
-import com.aspose.barcode.barcoderecognition.*;
+    @Test
+    public void recognizesThreeCode128BarcodesAndCalculatesQuality() throws IOException
+    {
+        Bitmap image;
+        try (InputStream stream = InstrumentationRegistry.getInstrumentation()
+                .getContext().getAssets().open("barcodes.png"))
+        {
+            image = BitmapFactory.decodeStream(stream);
+        }
+        assertNotNull("Unable to load barcodes.png from androidTest assets", image);
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.Map;
-
-public class Iso15416QualityExample {
-    private static final String TAG = "Iso15416Quality";
-
-    public static void printGrades(Context context) throws IOException {
-        try (InputStream stream = context.getAssets().open("barcodes.png")) {
-            Bitmap bitmap = BitmapFactory.decodeStream(stream);
-
-            if (bitmap == null) {
-                throw new IOException("Unable to decode barcodes.png");
-            }
-
-            BarCodeReader reader = new BarCodeReader(bitmap,DecodeType.CODE_128);
-
+        try
+        {
+            BarCodeReader reader = new BarCodeReader(image, DecodeType.CODE_128);
             reader.getBarcodeSettings().setCalculateSymbolQuality(true);
 
-            for (BarCodeResult result : reader.readBarCodes()) {
-                Log.d(TAG, "Barcode: " + result.getCodeText());
+            BarCodeResult[] results = reader.readBarCodes();
+            assertNotNull("Barcode recognition returned null", results);
+            assertEquals("Expected three Code 128 barcodes", 3, results.length);
+
+            Set<String> expected = new HashSet<>(Arrays.asList(
+                    "ASPOSE-001", "ASPOSE-002", "ASPOSE-003"));
+            Set<String> actual = new HashSet<>();
+
+            for (BarCodeResult result : results)
+            {
+                String codeText = result.getCodeText();
+                Log.i(TAG, "Barcode: " + codeText);
+                assertTrue("Unexpected or duplicated barcode: " + codeText,
+                        expected.contains(codeText) && actual.add(codeText));
 
                 IsoSymbolQuality symbolQuality = result.getIsoSymbolQuality();
-
-                if (symbolQuality == null) {
-                    Log.d(TAG, "No ISO symbol quality result is available.");
-                    continue;
-                }
+                assertNotNull("ISO symbol quality is unavailable for " + codeText,
+                        symbolQuality);
 
                 Iso15416Quality quality = symbolQuality.getOneDimensional();
+                assertNotNull("ISO/IEC 15416 quality is unavailable for " + codeText, quality);
 
-                if (quality == null) {
-                    Log.d(TAG, "No 1D quality result is available.");
-                    continue;
-                }
+                double grade = quality.getGrade();
+                assertTrue("Overall grade out of range for " + codeText + ": " + grade, grade >= 0.0 && grade <= 4.0);
 
-                Log.d(TAG, "Overall grade: " + quality.getGrade());
-                Log.d(TAG, "Decode: " + quality.getDecode());
-                Log.d(TAG, "Symbol contrast: " + quality.getSymbolContrast());
-                Log.d(TAG, "Minimum reflectance: " + quality.getMinimumReflectance());
-                Log.d(TAG, "Minimum edge contrast: " + quality.getMinimumEdgeContrast());
-                Log.d(TAG, "Modulation: " + quality.getModulation());
-                Log.d(TAG, "Defects: " + quality.getDefects());
-                Log.d(TAG, "Decodability: " + quality.getDecodability());
+                Log.i(TAG, "Overall grade: " + grade);
+                Log.i(TAG, "Decode: " + quality.getDecode());
+                Log.i(TAG, "Symbol contrast: " + quality.getSymbolContrast());
+                Log.i(TAG, "Minimum reflectance: " + quality.getMinimumReflectance());
+                Log.i(TAG, "Minimum edge contrast: " + quality.getMinimumEdgeContrast());
+                Log.i(TAG, "Modulation: " + quality.getModulation());
+                Log.i(TAG, "Defects: " + quality.getDefects());
+                Log.i(TAG, "Decodability: " + quality.getDecodability());
 
                 Map<String, Double> detailedGrades = quality.getDetailedGrades();
-
-                if (detailedGrades != null) {
-                    for (Map.Entry<String, Double> grade : detailedGrades.entrySet()) {
-                        Log.d(TAG, grade.getKey() + ": " + grade.getValue());
-                    }
+                assertNotNull("Detailed grades are unavailable for " + codeText,
+                        detailedGrades);
+                for (Map.Entry<String, Double> entry : detailedGrades.entrySet())
+                {
+                    Log.i(TAG, entry.getKey() + ": " + entry.getValue());
                 }
             }
+            assertEquals("Missing expected Code 128 barcode(s)", expected, actual);
+        }
+        finally
+        {
+            image.recycle();
         }
     }
 }
