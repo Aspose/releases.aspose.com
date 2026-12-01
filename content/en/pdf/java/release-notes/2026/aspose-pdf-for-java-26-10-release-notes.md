@@ -20,7 +20,6 @@ This page contains release notes information for Aspose.PDF for Java 26.10.
 
 {{% /alert %}}
 
-
 ## **Improvements and Changes**
 
 |**Key**|**Summary**|**Category**|
