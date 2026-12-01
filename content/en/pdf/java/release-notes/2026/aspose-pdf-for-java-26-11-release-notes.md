@@ -1,6 +1,6 @@
 ---
-id: "aspose-pdf-for-java-26-10-release-notes"
-slug: "aspose-pdf-for-java-26-10-release-notes"
+id: "aspose-pdf-for-java-26-11-release-notes"
+slug: "aspose-pdf-for-java-26-11-release-notes"
 linktitle: "Aspose.PDF for Java 26.11 Release Notes"
 title: "Aspose.PDF for Java 26.11 Release Notes"
 weight: 30
