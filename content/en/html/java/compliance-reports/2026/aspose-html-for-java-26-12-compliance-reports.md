@@ -14,6 +14,7 @@ menuItemWithNoContent: false
 committed_by: "pavel.terechshenkov@aspose.com"
 ---
 
+![SBOM Available](https://img.shields.io/badge/SBOM-Available-brightgreen?style=flat-square&logo=dependabot)
 ![Security Rating](https://img.shields.io/badge/Security%20Rating-A-brightgreen?style=flat-square&logo=verizon)
 ![CWE Top 25](https://img.shields.io/badge/CWE%20Top%2025-2024-blue?style=flat-square&logo=checkmarx)
 ![OWASP Top 10](https://img.shields.io/badge/OWASP%20Top%2010-2021-blue?style=flat-square&logo=openaccess)
@@ -26,6 +27,13 @@ committed_by: "pavel.terechshenkov@aspose.com"
 - {{< compliance-file relpath="/compliance-reports/third-party-licenses/java/third-party-licenses-aspose-html-java.pdf?t=1796119076" text="Aspose.HTML for Java Third-Party License" >}}
 
 
+### Software Bill of Materials (SBOM)
+
+- {{< compliance-file relpath="/compliance-reports/html/java/2026/26.12/aspose-html-java-26.12_all_sboms.zip?t=1796125766" text="Download All SBOMs (ZIP)" download="true" >}} - 118.7 KB - *Last updated: December 1, 2026, 11:49 AM UTC*
+
+| Platform | CycloneDX JSON | CycloneDX XML | SPDX JSON | SPDX XML |
+|----------|----------------|---------------|-----------|----------|
+| Java 8+ | {{< compliance-file relpath="/compliance-reports/html/java/2026/26.12/aspose-html-java-26.12-java8_sbom-CycloneDX.json?t=1796125766" text="View JSON" >}} | {{< compliance-file relpath="/compliance-reports/html/java/2026/26.12/aspose-html-java-26.12-java8_sbom-CycloneDX.xml?t=1796125766" text="View XML" >}} | {{< compliance-file relpath="/compliance-reports/html/java/2026/26.12/aspose-html-java-26.12-java8_sbom-SPDX.json?t=1796125766" text="View JSON" >}} | {{< compliance-file relpath="/compliance-reports/html/java/2026/26.12/aspose-html-java-26.12-java8_sbom-SPDX.xml?t=1796125766" text="View XML" >}} |
 
 
 ### Security Weakness Coverage (CWE & OWASP)
