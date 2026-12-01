@@ -2,7 +2,7 @@
 id: "aspose-ocr-for-net-latest-release-notes"
 slug: "latest"
 weight: 1
-date: "2026-11-24"
+date: "2026-11-30"
 author: "Anna Pylaieva"
 type: "repository"
 layout: "release"
@@ -17,7 +17,7 @@ keywords:
 ---
 
 {{% alert color="primary" %}}
-This article contains a summary of recent changes, enhancements and bug fixes in [**Aspose.OCR for .NET 26.11 (November 2026)**](https://www.nuget.org/packages/Aspose.OCR/26.11.0) release.
+This article contains a summary of recent changes, enhancements and bug fixes in [**Aspose.OCR for .NET 26.11.1 (December 2026)**](https://www.nuget.org/packages/Aspose.OCR/26.11.1) release.
 
 GPU version: **26.3.0**
 {{% /alert %}}
@@ -26,11 +26,13 @@ GPU version: **26.3.0**
 
 Key | Summary | Category
 --- | ------- | --------
-#OCRNET&#8209;1312 | Updated the Aspose.LLM dependency and made it an optional NuGet package that must be installed separately. | Enhancement
+#OCRNET&#8209;1332 | Fixed dependency version constraints in the Aspose.OCR NuGet package. | Bug fix
+
+The bundled Aspose.PDF and Aspose.Drawing.Common libraries have also been updated to **26.11.0**.
 
 ## Public API changes and backwards compatibility
 
-This section lists all public API changes introduced in **Aspose.OCR for .NET 26.11** that may affect the code of existing applications.
+This section lists all public API changes introduced in **Aspose.OCR for .NET 26.11.1** that may affect the code of existing applications.
 
 ### Added public APIs:
 
@@ -40,17 +42,7 @@ _No changes._
 
 _No signature changes._
 
-The `Aspose.LLM` dependency is now optional and is no longer installed automatically with `Aspose.OCR`. To use LLM-powered features of the AI module, install the `Aspose.LLM` NuGet package separately.
-
-{{% alert color="caution" %}}
-When upgrading an application that uses LLM-powered AI features, add an explicit `Aspose.LLM` package reference. Applications that only use OCR features do not need to install this optional package.
-{{% /alert %}}
-
-Install the optional dependency using the .NET CLI:
-
-```shell
-dotnet add package Aspose.LLM
-```
+This patch corrects NuGet dependency version constraints. No application code changes are required.
 
 ### Removed public APIs:
 
