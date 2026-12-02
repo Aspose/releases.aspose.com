@@ -12,7 +12,7 @@ toc: false
 family_listing_page_title: Aspose.Imaging for JAVA 26.12 - Release notes
 menuItemWithNoContent: false
 ---
-
+ 
 ## Competitive features:
 
 - **Add deferred operations pipeline class**
