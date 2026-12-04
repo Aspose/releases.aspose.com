@@ -3,6 +3,10 @@
   "artifactId" : "aspose-html",
   "id" : "26-12",
   "packageFiles" : [ {
+    "size" : "2 MB",
+    "name" : "aspose-html-26.12-javadoc.jar",
+    "classifier" : "javadoc"
+  }, {
     "size" : "34 MB",
     "name" : "aspose-html-26.12-jdk1.8.jar",
     "classifier" : "jdk1.8"
@@ -33,7 +37,7 @@
     "size" : "395 bytes",
     "name" : "aspose-html-26.12.pom"
   } ],
-  "releasehDate" : "2026-12-01T10:32:51+00:00",
+  "releasehDate" : "2026-12-04T08:46:18+00:00",
   "version" : "26.12",
   "ReleaseNotes" : "https://releases.aspose.com/html/java/release-notes/2026/aspose-html-for-java-26-12-release-notes/"
 }
