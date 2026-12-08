@@ -3,7 +3,7 @@ id: "aspose-words-for-nodejs-via-net-25-7-release-notes"
 slug: "aspose-words-for-nodejs-via-net-25-7-release-notes"
 linktitle: "Aspose.Words for Node.js via .NET 25.7 Release Notes"
 title: "Aspose.Words for Node.js via .NET 25.7 Release Notes"
-weight: 20
+weight: 50
 description: "Aspose.Words for Node.js via .NET 25.7 Release Notes – the latest updates and fixes."
 type: "repository"
 layout: "release"
