@@ -18,6 +18,14 @@ weight:  6
 
 #### What's new
 
+<div data-announcement="mail-merge">
+
+**Feature** · <a href="https://docs.aspose.com/slides/updates/#mail-merge" style="text-decoration:underline !important">Mail merge for PowerPoint presentations</a> · 8 Dec 2026
+
+Aspose.Slides for .NET 26.12 fills a PowerPoint template with your data: one presentation per record, or one presentation for all records.
+
+</div>
+
 <div data-announcement="compress-presentations">
 
 **Feature** · <a href="https://docs.aspose.com/slides/updates/#compress-presentations" style="text-decoration:underline !important">Compress PowerPoint presentations with one call</a> · 28 Nov 2026
