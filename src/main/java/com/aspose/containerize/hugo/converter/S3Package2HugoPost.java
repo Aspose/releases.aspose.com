@@ -97,9 +97,9 @@ public class S3Package2HugoPost {
 
 
 
-    	ArrayList<String> classifierProduct = new ArrayList<String>( Arrays.asList("3d","barcode","cad","cells","diagram","email","font","html","imaging","note","ocr","ocr-gpu","omr","page","pdf","psd","pub","slides","tasks","tex","total","words") );
+    	ArrayList<String> classifierProduct = new ArrayList<String>( Arrays.asList("3d","barcode","cad","cells","diagram","email","font","html","imaging","note","ocr","ocr-gpu","omr","page","pdf","psd","pub","slides","tasks","tex","total","words","gis","css") );
 
-      ArrayList<String> migratedReleaseNotesProduct = new ArrayList<String>( Arrays.asList("3d","barcode","cad","cells","diagram","email","font","html","imaging","note","ocr","ocr-gpu","omr","page","pdf","psd","pub","slides","tasks","tex","total","words","drawing", "zip") );
+      ArrayList<String> migratedReleaseNotesProduct = new ArrayList<String>( Arrays.asList("3d","barcode","cad","cells","diagram","email","font","html","imaging","note","ocr","ocr-gpu","omr","page","pdf","psd","pub","slides","tasks","tex","total","words","drawing", "zip", "gis", "css") );
 
 
 
@@ -140,7 +140,12 @@ public class S3Package2HugoPost {
 
     	if(migratedReleaseNotesProduct.contains(productId)) {
 
-    		productVersionMap.put("ReleaseNotes",new String("https://releases.aspose.com/" + productId + "/java/release-notes/2026/aspose-" + productId + "-for-java-" + id + "-release-notes/"));
+    		String notesYear = String.valueOf(java.time.Year.now().getValue());
+    		java.util.regex.Matcher yearMatcher = java.util.regex.Pattern.compile("^(\\d{2})\\.").matcher(productVersion.trim());
+    		if (yearMatcher.find()) {
+    			notesYear = "20" + yearMatcher.group(1);
+    		}
+    		productVersionMap.put("ReleaseNotes",new String("https://releases.aspose.com/" + productId + "/java/release-notes/" + notesYear + "/aspose-" + productId + "-for-java-" + id + "-release-notes/"));
     	}else {
 
     		productVersionMap.put("ReleaseNotes",new String("https://docs.aspose.com/" + productId + "/java/aspose-" + productId + "-for-java-" + id + "-release-notes/"));
