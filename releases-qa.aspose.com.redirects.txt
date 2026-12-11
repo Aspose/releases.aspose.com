@@ -1109,3 +1109,4 @@ rewrite ^/words/net/releases-notes$ https://releases-qa.aspose.com/words/net/rel
 rewrite ^/words/python-$ https://releases-qa.aspose.com/words/python/ permanent;
 rewrite ^/cad/java/(\")$ https://releases-qa.aspose.com/cad/java/ permanent;
 rewrite ^/%20repo$ https://releases-qa.aspose.com/java/repo/ permanent;
+rewrite ^/repo/com/aspose/(.*) https://releases-qa.aspose.com/java/repo/com/aspose/$1 permanent;
