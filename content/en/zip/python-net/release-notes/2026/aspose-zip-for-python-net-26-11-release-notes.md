@@ -37,8 +37,6 @@ The following changes describe the Python API in version 26.11 compared with ver
 |`aspose.zip.InvalidDataError`|Exception for malformed or invalid input data; derives from `OSError`.|
 |`aspose.zip.OperationCanceledError`|Exception raised when a managed operation is canceled; derives from `DotNetError`.|
 |`aspose.zip.OperationNotSupportedError`|Exception for an operation that is not supported in the current context; derives from `RuntimeError`.|
-|`aspose.zip.types.FileAttributes`|Flag enumeration representing file and directory attributes.|
-|`aspose.zip.types.SeekOrigin`|Enumeration specifying the reference position for a stream seek operation.|
 
 ### Multi-volume CAB archives
 
@@ -78,32 +76,7 @@ Extraction can be canceled using a `threading.Event` assigned to the `cancellati
 | :- | :- |
 |`aspose.zip.OperationCanceledError.cancellation_event`|Gets the original Python `threading.Event` associated with the cancellation token, or `None`.|
 |`aspose.zip.archiveinfo.ArchiveFormatInfo.type`|Gets the Python class that represents the archive file.|
-|`aspose.zip.wim.WimDirectoryEntry.file_attributes`, `aspose.zip.wim.WimEntry.file_attributes`, `aspose.zip.wim.WimFileEntry.file_attributes`|Gets the file or directory attributes. The value is an `aspose.zip.types.FileAttributes` flag enumeration.|
-
-### Enumeration members
-
-|**The following public enumeration members were added:**|**Description**|
-| :- | :- |
-|`aspose.zip.types.FileAttributes.NONE`|No attributes set. Value: `0`.|
-|`aspose.zip.types.FileAttributes.READ_ONLY`|Read-only file. Value: `1`.|
-|`aspose.zip.types.FileAttributes.HIDDEN`|Hidden file or directory. Value: `2`.|
-|`aspose.zip.types.FileAttributes.SYSTEM`|System file or directory. Value: `4`.|
-|`aspose.zip.types.FileAttributes.DIRECTORY`|Directory. Value: `16`.|
-|`aspose.zip.types.FileAttributes.ARCHIVE`|File marked for archiving. Value: `32`.|
-|`aspose.zip.types.FileAttributes.DEVICE`|Reserved device attribute. Value: `64`.|
-|`aspose.zip.types.FileAttributes.NORMAL`|File with no other attributes set. Value: `128`.|
-|`aspose.zip.types.FileAttributes.TEMPORARY`|Temporary file. Value: `256`.|
-|`aspose.zip.types.FileAttributes.SPARSE_FILE`|Sparse file. Value: `512`.|
-|`aspose.zip.types.FileAttributes.REPARSE_POINT`|File or directory with an associated reparse point. Value: `1024`.|
-|`aspose.zip.types.FileAttributes.COMPRESSED`|Compressed file or directory. Value: `2048`.|
-|`aspose.zip.types.FileAttributes.OFFLINE`|Data not immediately available. Value: `4096`.|
-|`aspose.zip.types.FileAttributes.NOT_CONTENT_INDEXED`|File or directory excluded from content indexing. Value: `8192`.|
-|`aspose.zip.types.FileAttributes.ENCRYPTED`|Encrypted file or directory. Value: `16384`.|
-|`aspose.zip.types.FileAttributes.INTEGRITY_STREAM`|File or directory with integrity data. Value: `32768`.|
-|`aspose.zip.types.FileAttributes.NO_SCRUB_DATA`|File or directory excluded from data scrubbing. Value: `131072`.|
-|`aspose.zip.types.SeekOrigin.BEGIN`|Beginning of the stream. Value: `0`.|
-|`aspose.zip.types.SeekOrigin.CURRENT`|Current stream position. Value: `1`.|
-|`aspose.zip.types.SeekOrigin.END`|End of the stream. Value: `2`.|
+|`aspose.zip.wim.WimDirectoryEntry.file_attributes`, `aspose.zip.wim.WimEntry.file_attributes`, `aspose.zip.wim.WimFileEntry.file_attributes`|Gets the file or directory attributes as a bitmask of `stat.FILE_ATTRIBUTE_*` flags.|
 
 ### Changed methods and overloads
 
