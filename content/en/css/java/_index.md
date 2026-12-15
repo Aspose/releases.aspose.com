@@ -17,7 +17,6 @@ releaseNotesLink: https://releases.aspose.com/css/java/release-notes/
 dataFolder: aspose_css
 packages_refs:
 - "26-12-0"
-- "26-0-16"
 ---
 
 # Java Library for CSS Rendering
