@@ -18,7 +18,7 @@ This page contains release notes for [Aspose.Slides for Node.js via Java](https:
 
 |**Key**|**Summary**|**Category**|
 | :- | :- | :- |
-|SLIDESNODEJS-132|[Use Aspose.Slides for Java 26.11 features](/slides/java/release-notes/2026/aspose-slides-for-java-26-11-release-notes/)|Enhancement|
+|SLIDESNODEJS-134|[Use Aspose.Slides for Java 26.11 features](/slides/java/release-notes/2026/aspose-slides-for-java-26-11-release-notes/)|Enhancement|
 |SLIDESNODEJS-151|Missing space in rendered text|Bug|
 
 
