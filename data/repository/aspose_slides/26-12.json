@@ -1,0 +1,17 @@
+{
+  "groupId" : "com.aspose",
+  "classifier" : "jdk16",
+  "artifactId" : "aspose-slides",
+  "id" : "26-12",
+  "packageFiles" : [ {
+    "size" : "29 MB",
+    "name" : "aspose-slides-26.12-jdk16.jar",
+    "classifier" : "jdk16"
+  }, {
+    "size" : "397 bytes",
+    "name" : "aspose-slides-26.12.pom"
+  } ],
+  "releasehDate" : "2026-12-15T20:00:34+00:00",
+  "version" : "26.12",
+  "ReleaseNotes" : "https://releases.aspose.com/slides/java/release-notes/2026/aspose-slides-for-java-26-12-release-notes/"
+}
