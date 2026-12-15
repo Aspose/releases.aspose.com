@@ -208,7 +208,7 @@ Java için aspose.slides hakkında her şeyi bilmek için [Ürüne Genel Bakış
 - ** Microsoft Windows: ** Windows Desktop & Server (x86, x64)
 - ** MacOS: ** Mac OS X
 - ** linux: ** ubuntu, opense, centos ve diğerleri
-- ** Java Sürümleri: ** `J2SE 6.0 (1.6)` veya üstü
+- ** Java Sürümleri: ** `JDK 8 (1.8)` veya üstü
 
 ## Başlamak
 

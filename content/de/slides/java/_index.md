@@ -209,7 +209,7 @@ Checkout the [Produktübersicht](https://docs.aspose.com/slides/java/product-ove
 - ** Microsoft Windows: ** Windows Desktop & Server (x86, x64)
 - ** macOS: ** Mac OS x
 - ** Linux: ** Ubuntu, OpenSuse, Centos und andere
-- ** Java -Versionen: ** `J2SE 6.0 (1,6) oder höher
+- ** Java -Versionen: ** `JDK 8 (1,8) oder höher
 
 ## Loslegen
 

@@ -208,7 +208,7 @@ packages_refs:
 - ** Microsoft Windows: ** Windows Desktop & Server (x86, x64)
 - ** macOS: ** Mac OS X
 - ** Linux: ** Ubuntu, OpenSuse, Centos и другие
-- ** java версии: ** `j2se 6.0 (1.6)` или выше
+- ** java версии: ** `JDK 8 (1.8)` или выше
 
 ## Начать
 

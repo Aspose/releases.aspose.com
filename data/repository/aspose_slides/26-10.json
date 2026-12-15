@@ -1,6 +1,6 @@
 {
   "groupId" : "com.aspose",
-  "classifier" : "jdk16",
+  "classifier" : "jdk8",
   "artifactId" : "aspose-slides",
   "id" : "26-10",
   "packageFiles" : [ {

@@ -209,7 +209,7 @@ packages_refs:
  -  ** Microsoft Windows：** Windowsデスクトップ＆サーバー（x86、x64）
  -  ** macOS：** Mac OS X
  -  ** linux：** ubuntu、opensuse、centosなど
- -  ** Javaバージョン：** `J2SE 6.0（1.6）`または
+ -  ** Javaバージョン：** `JDK 8（1.8）`または
 
 ## 始めましょう
 

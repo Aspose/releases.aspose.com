@@ -208,7 +208,7 @@ packages_refs:
  -  ** Microsoft Windows：** Windows Desktop＆Server（X86，X64）
  -  ** macOS：** Mac OS X
  -  ** Linux：** Ubuntu，Opensuse，Centos等
- -  ** java版本：**```J2SE 6.0（1.6）`或更高版本
+ -  ** java版本：**```JDK 8（1.8）`或更高版本
 
 ## 开始
 

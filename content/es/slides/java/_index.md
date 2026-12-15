@@ -208,7 +208,7 @@ Consulte el [Descripción del producto](https://docs.aspose.com/slides/java/prod
 - ** Microsoft Windows: ** Windows Desktop & Server (x86, x64)
 - ** macOS: ** Mac OS X
 - ** Linux: ** Ubuntu, OpenSuse, CentOS y otros
-- ** versiones Java: ** `J2SE 6.0 (1.6)` o arriba
+- ** versiones Java: ** `JDK 8 (1.8)` o arriba
 
 ## Empezar
 
