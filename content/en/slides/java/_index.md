@@ -199,7 +199,7 @@ Checkout the [product overview](https://docs.aspose.com/slides/java/product-over
 - **Microsoft Windows:** Windows Desktop & Server (x86, x64)
 - **macOS:** Mac OS X
 - **Linux:** Ubuntu, OpenSUSE, CentOS, and others
-- **Java Versions:** `J2SE 6.0 (1.6)` or above
+- **Java Versions:** `JDK 8 (1.8)` or above
 
 ## Get Started
 
