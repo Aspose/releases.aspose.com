@@ -4,6 +4,10 @@
   "artifactId" : "aspose-slides",
   "id" : "26-12",
   "packageFiles" : [ {
+    "size" : "31 MB",
+    "name" : "aspose-slides-26.12-android.via.java.jar",
+    "classifier" : "android.via.java"
+  }, {
     "size" : "4 MB",
     "name" : "aspose-slides-26.12-javadoc.jar",
     "classifier" : "javadoc"
@@ -16,10 +20,10 @@
     "name" : "aspose-slides-26.12-jdk8.jar",
     "classifier" : "jdk8"
   }, {
-    "size" : "1 KB",
+    "size" : "397 bytes",
     "name" : "aspose-slides-26.12.pom"
   } ],
-  "releasehDate" : "2026-12-15T20:12:55+00:00",
+  "releasehDate" : "2026-12-15T20:28:43+00:00",
   "version" : "26.12",
   "ReleaseNotes" : "https://releases.aspose.com/slides/java/release-notes/2026/aspose-slides-for-java-26-12-release-notes/"
 }
