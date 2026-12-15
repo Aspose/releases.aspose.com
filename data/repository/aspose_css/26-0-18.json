@@ -1,0 +1,23 @@
+{
+  "groupId" : "com.aspose",
+  "artifactId" : "aspose-css",
+  "id" : "26-0-18",
+  "packageFiles" : [ {
+    "size" : "245 KB",
+    "name" : "aspose-css-26.0.18-javadoc.jar",
+    "classifier" : "javadoc"
+  }, {
+    "size" : "22 MB",
+    "name" : "aspose-css-26.0.18-jdk17.jar",
+    "classifier" : "jdk17"
+  }, {
+    "size" : "21 MB",
+    "name" : "aspose-css-26.0.18.jar"
+  }, {
+    "size" : "2 KB",
+    "name" : "aspose-css-26.0.18.pom"
+  } ],
+  "releasehDate" : "2026-12-15T10:46:38+00:00",
+  "version" : "26.0.18",
+  "ReleaseNotes" : "https://releases.aspose.com/css/java/release-notes/2026/aspose-css-for-java-26-0-18-release-notes/"
+}
