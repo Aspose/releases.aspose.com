@@ -236,9 +236,13 @@ public class S3Package2HugoPost {
 
 				   if(!productVersionMap.containsValue("jdk18"))
 					   productVersionMap.put("classifier", "jdk17");
+			   }else if( productId.equals("slides") && verFileName.endsWith("-jdk8.jar")) {
+
+				   // Aspose.Slides for Java 26.10+ requires Java 8 and publishes the same jar under jdk8 and jdk16; show jdk8.
+				   productVersionMap.put("classifier", "jdk8");
 			   }else if( classifierProduct.contains(productId) && verFileName.endsWith("-jdk16.jar")) {
 
-				   if(!productVersionMap.containsValue("jdk18") && !productVersionMap.containsValue("jdk17") )
+				   if(!productVersionMap.containsValue("jdk18") && !productVersionMap.containsValue("jdk17") && !productVersionMap.containsValue("jdk8") )
 					   productVersionMap.put("classifier", "jdk16");
 			   }
 			versionFiles.add(versionFile);
