@@ -47,10 +47,6 @@ packages_refs:
 **Input:** HTML, CSS\
 **Output:** PDF, PNG
 
-## Measured Against Chromium
-
-Screen layout geometry is compared with Chromium, test by test, on selected Web Platform Tests layout suites. Each release comes with a compatibility report that sets out the test scope, the tolerance, the results and the known differences.
-
 ## Get Started
 
 Aspose.CSS for Java is published to the [Aspose Maven repository](https://releases.aspose.com/java/repo/com/aspose/aspose-css/) as `com.aspose:aspose-css`. This page lists the lines to add to your Maven, Gradle, Ivy or sbt build for the newest version.
