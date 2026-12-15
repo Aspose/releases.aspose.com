@@ -22,7 +22,7 @@ This page contains release notes for [Aspose.Words for Node.js via .NET 26.12](h
 
 ## Major Features
 
-There are 81 improvements and fixes in this regular monthly release. The most notable are:
+There are 77 improvements and fixes in this regular monthly release. The most notable are:
 
 - **Document Inspection & Privacy:** Introduced the `document.removeDocumentInformation()` method and the `RemoveDocumentInformationType` enumeration, the counterpart of the Microsoft Word "Inspect Document" feature, to remove comments, revisions, personal information, document properties, custom XML data, headers and footers, hidden text and hidden shapes in a single call.
 - **SVG Export:** Added the `SvgTextOutputMode.UseWebFonts` mode that attaches document fonts to the output SVG via CSS `@font-face` rules, as separate files or embedded in Base64, in WOFF or TTF format, so text looks the same on any machine and stays selectable.
@@ -47,17 +47,13 @@ There are 81 improvements and fixes in this regular monthly release. The most no
 |An empty page disappears after conversion to PDF|Bug
 |Text wrapping in SmartArt is incorrect.|Bug
 |Incorrect font is used for rendering roman numbers.|Bug
-|aot_publish.cmd failed with the error EXEC : error Failed to load assembly 'Aspose.Drawing'|Bug
-|aot_publish.cmd doesn't generate native exe file|Bug
 |Text wrapping is incorrect after rendering.|Bug
 |An msub or msubsup followed by an mrow sibling becomes an n-ary operator after inserting MathML|Bug
-|Remove unused, update expired lic files in words-net-license-tests|Bug
 |Incorrect font is applied after accepting all revisions.|Bug
 |Add missing "file" to "model" name mappings for built-in table styles|Bug
 |"南" symbol is lost after rendering document.|Bug
 |ArgumentException is thrown upon comparing documents.|Bug
 |Font name with a trailing space skips font substitution and uses the first available font|Bug
-|Investigate whether `CVE-2026-109619` affects Aspose.Words|Bug
 |ResourceLoadingAction.Skip throws when skipping an image referenced from inline SVG|Bug
 |Aspose.Words hangs upon updating fields.|Bug
 |Underline position is incorrect after rendering.|Bug
