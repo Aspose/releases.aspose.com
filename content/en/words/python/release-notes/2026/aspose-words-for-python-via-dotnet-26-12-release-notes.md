@@ -30,8 +30,8 @@ A comprehensive description of all methods and properties, along with code examp
 
 There are 57 improvements and fixes in this regular monthly release. The most notable are:
 
-- **Document Inspection & Privacy:** Introduced the `Document.remove_document_information()` method and the `RemoveDocumentInformationType` enumeration, the counterpart of the Microsoft Word "Inspect Document" feature, to remove comments, revisions, personal information, document properties, custom XML data, headers and footers, hidden text and hidden shapes in a single call.
-- **SVG Export:** Added the `SvgTextOutputMode.UseWebFonts` mode that attaches document fonts to the output SVG via CSS `@font-face` rules, as separate files or embedded in Base64, in WOFF or TTF format, so text looks the same on any machine and stays selectable.
+- **Document Inspection & Privacy:** Introduced the `Document.remove_document_information()` method and the `RemoveDocumentInformationType` enumeration, the counterpart of the Microsoft Word "Inspect Document" feature, to remove comments, revisions, personal information, document properties, custom XML data, headers and footers, hidden text and hidden shapes.
+- **SVG Export:** Added the `SvgTextOutputMode.USE_WEB_FONTS` mode that attaches document fonts to the output SVG via CSS `@font-face` rules, as separate files or embedded in Base64, in WOFF or TTF format, so text looks the same on any machine and stays selectable.
 - **PDF Export:** Implemented vector export of path gradient fills using PDF shading patterns.
 - **Text Layout & Rendering:** Imitated Microsoft Word logic for full justification of paragraphs and for tab stop positions, and fixed text wrapping, underline position, numbering and font selection issues during rendering.
 - **HTML Import:** Extended MsoHtml import with section borders and improved import of lists to match Microsoft Word.
@@ -103,9 +103,9 @@ This section lists public API changes that were introduced in Aspose.Words for P
 
 ### Added feature to embed fonts into SVG output using CSS @font-face rules
 
-Added a new **use_web_fonts** mode that attaches fonts used in the document to the output SVG via CSS @font-face rules, so text looks the same regardless of the fonts installed on the target machine and remains selectable. Fonts can be saved either as separate files or embedded into the SVG in Base64 encoding, in WOFF or TTF format.
+Added a new `USE_WEB_FONTS` mode that attaches fonts used in the document to the output SVG via CSS @font-face rules, so text looks the same regardless of the fonts installed on the target machine and remains selectable. Fonts can be saved either as separate files or embedded into the SVG in Base64 encoding, in WOFF or TTF format.
 
-- New **use_web_fonts** public property has been added to **SvgTextOutputMode** class.
+- Added the `USE_WEB_FONTS` member to the `SvgTextOutputMode` enumeration.
 - New **export_embedded_fonts** public property has been added to **SvgSaveOptions** class.
 - New **font_format** public property has been added to **SvgSaveOptions** class.
 
@@ -119,32 +119,32 @@ Also a new public enumeration has been added:
 
 - **RemoveDocumentInformationType** class
 
-  - `None = 0`
+  - `NONE = 0`
     Specifies that no information should be removed.
 
-  - `Comments = 1`
+  - `COMMENTS = 1`
     Removes all comments, including their replies, from the document.
 
-  - `Revisions = 2`
+  - `REVISIONS = 2`
     Accepts all tracked revisions and turns off revision tracking (as Microsoft Word does).
 
-  - `DocumentProperties = 4`
+  - `DOCUMENT_PROPERTIES = 4`
     Removes all custom document properties and clears the personal built-in document properties (author, company, manager, keywords, title, comments, category, content status, last printed time).
 
-  - `RemovePersonalInformation = 8`
+  - `REMOVE_PERSONAL_INFORMATION = 8`
     Removes personal information (author, company, manager, last saved by and the e-mail related custom document properties) and sets the **remove_personal_information** flag, so that the information stays removed on subsequent saves. The title and the save/create times are left intact.
 
-  - `CustomXmlData = 16`
+  - `CUSTOM_XML_DATA = 16`
     Removes all custom XML data parts from the document.
 
-  - `HeadersFootersAndWatermarks = 32`
+  - `HEADERS_FOOTERS_AND_WATERMARKS = 32`
     Removes all headers and footers from every section of the document. This also removes watermarks, because watermarks are stored inside headers and footers.
 
-  - `HiddenText = 64`
+  - `HIDDEN_TEXT = 64`
     Removes all runs that are formatted as hidden text (as Microsoft Word does). Hidden paragraph marks are made visible instead of being removed.
 
-  - `HiddenShapes = 128`
+  - `HIDDEN_SHAPES = 128`
     Removes all hidden shapes and group shapes from the document.
 
-  - `All = Comments | Revisions | DocumentProperties | RemovePersonalInformation | CustomXmlData | HeadersFootersAndWatermarks | HiddenText | HiddenShapes`
+  - `ALL = 255`
     Removes all supported kinds of information from the document.
