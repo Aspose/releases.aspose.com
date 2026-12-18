@@ -27,3 +27,4 @@ This page contains release notes information for [Aspose.Tasks for C++ 26.12](ht
 | TASKSNET-11876 | Fix incorrect TaskBaseline.Cost value when reading project from MPP | Bug |
 | TASKSNET-11874 | Fix empty summary task date is corrupted during project loading | Bug |
 | TASKSNET-11831 | Fix baseline timephased data for resource costs and work is missing when opening file in MS Project | Bug |
+
