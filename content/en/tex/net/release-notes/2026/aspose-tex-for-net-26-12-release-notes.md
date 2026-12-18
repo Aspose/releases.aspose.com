@@ -24,8 +24,8 @@ This release supersedes version 26.10 and includes all of its improvements. User
 
 | Key | Summary | Category |
 |---|---|---|
-| - | Store `\time` as minutes since midnight, as in TeX | Bug |
-| - | Declare the `System.Memory` dependency for .NET Standard 2.0 in the NuGet packages | Bug |
+| TEXNET-795 | Store `\time` as minutes since midnight, as in TeX | Bug |
+| TEXNET-777 | Declare the `System.Memory` dependency for .NET Standard 2.0 in the NuGet packages | Bug |
 | - | Update dependencies to the latest Aspose component versions | Task |
 
 
