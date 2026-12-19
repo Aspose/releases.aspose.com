@@ -8,7 +8,7 @@ folder_link: "/ocr/python-net/new-releases/aspose.ocr-for-python-via-.net-26.12-
 folder_name: "Aspose.OCR for Python (.NET 26.12 Windows AMD64 経由)"
 download_link: "/ocr/python-net/new-releases/aspose.ocr-for-python-via-.net-26.12-windows-amd64/b9a456fad83ea659e4a8e48544389d3f-25-16525"
 download_text: "ダウンロード"
-intro_text: "軽微な改善と修正。"
+intro_text: "ラテン文字言語のテキスト認識に軽微な改善を加えました。"
 image_link: "/resources/img/zip-icon.png"
 download_count: " 19/12/2026 ダウンロードs: 1  Views: 1 "
 file_size: "File Size: 123.12MB"
@@ -43,7 +43,7 @@ weight: 180
       <h4>リリースノート</h4><div><a href='https://releases.aspose.com/ocr/python-net/release-notes/2026/aspose-ocr-python-26-12-0-release-notes/'>https://releases.aspose.com/ocr/python-net/release-notes/2026/aspose-ocr-python-26-12-0-release-notes/</a></div>
   {{< /Releases/ReleasesFileFeatures >}}
   {{< Releases/ReleasesFileFeatures >}}
-      <h4>説明</h4><div class="HTMLDescription">軽微な改善と修正。</div>
+      <h4>説明</h4><div class="HTMLDescription">ラテン文字言語のテキスト認識に軽微な改善を加えました。</div>
   {{< /Releases/ReleasesFileFeatures >}}
  {{< /Releases/ReleasesFileArea >}}
 {{< /Releases/ReleasesWapper >}}
