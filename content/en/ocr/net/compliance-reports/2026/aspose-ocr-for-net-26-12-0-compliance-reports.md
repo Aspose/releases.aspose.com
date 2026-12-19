@@ -29,20 +29,20 @@ committed_by: "anna.pylaieva@aspose.com"
 
 ### Software Bill of Materials (SBOM)
 
-- {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0_all_sboms.zip?t=1797711111" text="Download All SBOMs (ZIP)" download="true" >}} - 25.6 KB - *Last updated: December 19, 2026, 8:11 PM UTC*
+- {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0_all_sboms.zip?t=1797711216" text="Download All SBOMs (ZIP)" download="true" >}} - 25.6 KB - *Last updated: December 19, 2026, 8:13 PM UTC*
 
 | Platform | CycloneDX JSON | CycloneDX XML | SPDX JSON | SPDX XML |
 |----------|----------------|---------------|-----------|----------|
-| .NET 10.0 | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0-net10.0_sbom-CycloneDX.json?t=1797711111" text="View JSON" >}} | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0-net10.0_sbom-CycloneDX.xml?t=1797711111" text="View XML" >}} | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0-net10.0_sbom-SPDX.json?t=1797711111" text="View JSON" >}} | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0-net10.0_sbom-SPDX.xml?t=1797711111" text="View XML" >}} |
-| .NET Standard 2.0 | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0-netstandard2.0_sbom-CycloneDX.json?t=1797711111" text="View JSON" >}} | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0-netstandard2.0_sbom-CycloneDX.xml?t=1797711111" text="View XML" >}} | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0-netstandard2.0_sbom-SPDX.json?t=1797711111" text="View JSON" >}} | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0-netstandard2.0_sbom-SPDX.xml?t=1797711111" text="View XML" >}} |
+| .NET 10.0 | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0-net10.0_sbom-CycloneDX.json?t=1797711215" text="View JSON" >}} | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0-net10.0_sbom-CycloneDX.xml?t=1797711215" text="View XML" >}} | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0-net10.0_sbom-SPDX.json?t=1797711215" text="View JSON" >}} | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0-net10.0_sbom-SPDX.xml?t=1797711215" text="View XML" >}} |
+| .NET Standard 2.0 | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0-netstandard2.0_sbom-CycloneDX.json?t=1797711215" text="View JSON" >}} | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0-netstandard2.0_sbom-CycloneDX.xml?t=1797711215" text="View XML" >}} | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0-netstandard2.0_sbom-SPDX.json?t=1797711215" text="View JSON" >}} | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0-netstandard2.0_sbom-SPDX.xml?t=1797711216" text="View XML" >}} |
 
 
 ### Security Weakness Coverage (CWE & OWASP)
 
 | Report | HTML | PDF |
 |--------|------|-----|
-| CWE Top 25 (2024) | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0_cwe-top-25-2024.htm?t=1797711072" text="View HTML" >}} | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0_cwe-top-25-2024.pdf?t=1797711074" text="View PDF" >}} |
-| OWASP Top 10 (2021) | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0_owasp-top-10-2021.htm?t=1797711074" text="View HTML" >}} | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0_owasp-top-10-2021.pdf?t=1797711075" text="View PDF" >}} |
+| CWE Top 25 (2024) | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0_cwe-top-25-2024.htm?t=1797711190" text="View HTML" >}} | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0_cwe-top-25-2024.pdf?t=1797711190" text="View PDF" >}} |
+| OWASP Top 10 (2021) | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0_owasp-top-10-2021.htm?t=1797711190" text="View HTML" >}} | {{< compliance-file relpath="/compliance-reports/ocr/net/2026/26.12.0/aspose-ocr-net-26.12.0_owasp-top-10-2021.pdf?t=1797711190" text="View PDF" >}} |
 
 
 ---
