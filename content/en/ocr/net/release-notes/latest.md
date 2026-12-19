@@ -2,7 +2,7 @@
 id: "aspose-ocr-for-net-latest-release-notes"
 slug: "latest"
 weight: 1
-date: "2026-11-30"
+date: "2026-12-18"
 author: "Anna Pylaieva"
 type: "repository"
 layout: "release"
@@ -17,7 +17,7 @@ keywords:
 ---
 
 {{% alert color="primary" %}}
-This article contains a summary of recent changes, enhancements and bug fixes in [**Aspose.OCR for .NET 26.11.1 (December 2026)**](https://www.nuget.org/packages/Aspose.OCR/26.11.1) release.
+This article contains a summary of recent changes, enhancements and bug fixes in [**Aspose.OCR for .NET 26.12.0 (December 2026)**](https://www.nuget.org/packages/Aspose.OCR/26.12.0) release.
 
 GPU version: **26.3.0**
 {{% /alert %}}
@@ -26,13 +26,11 @@ GPU version: **26.3.0**
 
 Key | Summary | Category
 --- | ------- | --------
-#OCRNET&#8209;1332 | Fixed dependency version constraints in the Aspose.OCR NuGet package. | Bug fix
-
-The bundled Aspose.PDF and Aspose.Drawing.Common libraries have also been updated to **26.11.0**.
+#OCRNET&#8209;1345 | Made minor improvements to text recognition for Latin-script languages. | Enhancement
 
 ## Public API changes and backwards compatibility
 
-This section lists all public API changes introduced in **Aspose.OCR for .NET 26.11.1** that may affect the code of existing applications.
+This section lists all public API changes introduced in **Aspose.OCR for .NET 26.12.0** that may affect the code of existing applications.
 
 ### Added public APIs:
 
@@ -42,7 +40,7 @@ _No changes._
 
 _No signature changes._
 
-This patch corrects NuGet dependency version constraints. No application code changes are required.
+Text recognition for Latin-script languages has been improved.
 
 ### Removed public APIs:
 
