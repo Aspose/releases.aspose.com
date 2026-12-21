@@ -18,16 +18,73 @@ on:
         description: 'repoBranch'
         required: true
         default: 'test'
+      storage:
+        description: 'Storage the package files are read from'
+        required: false
+        type: choice
+        default: 'aws'
+        options:
+          - aws
+          - ceph
+      dryRun:
+        description: 'Dry run: say what would be saved, save nothing'
+        required: false
+        type: boolean
+        default: false
+      converterRef:
+        description: 'Branch the page maker is taken from'
+        required: false
+        default: 'repo'
+
+# One run at a time for each site branch, the others wait their turn. Without "queue: max" only one run may
+# wait and GitHub cancels the older waiting one.
+concurrency: { group: 'repopost-${{ inputs.repoBranch }}', queue: max }
+
 jobs:
   build:
 
     runs-on: ubuntu-latest
 
+    # The inputs reach the commands below as environment values only, never as text inside a command.
+    env:
+      IN_VENTURE: ${{ inputs.ventureName }}
+      IN_PRODUCT: ${{ inputs.productId }}
+      IN_VERSION: ${{ inputs.productVersion }}
+      IN_BRANCH: ${{ inputs.repoBranch }}
+      IN_STORAGE: ${{ inputs.storage }}
+      IN_DRY_RUN: ${{ inputs.dryRun }}
+
     steps:
+      # Checked as received, before any tool reads them. The page maker checks them again.
+      - name: Check the four values
+        run: |
+          refuse() { echo "REFUSED: $1"; echo "::error::REFUSED: $1"; exit 1; }
+          export LC_ALL=C
+          name='^[A-Za-z0-9._-]{1,80}$'
+          [[ "$IN_VENTURE" =~ $name ]] || refuse "the venture must be 1 to 80 letters, digits, dots, underscores or hyphens"
+          [[ "$IN_PRODUCT" =~ $name ]] || refuse "the product must be 1 to 80 letters, digits, dots, underscores or hyphens"
+          [[ "$IN_VERSION" =~ $name ]] || refuse "the version must be 1 to 80 letters, digits, dots, underscores or hyphens"
+          case "$IN_BRANCH" in
+            main|stage|test) ;;
+            *) refuse "the branch must be exactly main, stage or test" ;;
+          esac
+
       - name: Checkout
         uses: actions/checkout@v5
         with:
-          ref: repo
+          ref: ${{ inputs.converterRef || 'repo' }}
+
+      # Any choice other than the usual one needs a page maker that knows it and says so in its choices file.
+      - name: Check that the page maker knows the choices
+        env:
+          CONVERTER_REF: ${{ inputs.converterRef || 'repo' }}
+        run: |
+          if [ "${IN_STORAGE:-aws}" != "aws" ] || [ "${IN_DRY_RUN:-false}" != "false" ]; then
+            if ! grep -qx 'storage' page-maker-choices.txt || ! grep -qx 'dryRun' page-maker-choices.txt; then
+              echo "REFUSED: the page maker at $CONVERTER_REF does not know storage or dryRun"
+              exit 1
+            fi
+          fi
 
       - name: Set up JDK 1.11
         uses: actions/setup-java@v5
@@ -41,9 +98,13 @@ jobs:
         run: mvn --batch-mode -DskipTests package
 
       - name: Run
-        run: mvn --batch-mode -DskipTests exec:java -Dexec.args="${{ github.event.inputs.ventureName}} ${{ github.event.inputs.productId}} ${{ github.event.inputs.productVersion}} ${{ github.event.inputs.repoBranch}}"
+        run: mvn --batch-mode -DskipTests exec:java -Dexec.args="$IN_VENTURE $IN_PRODUCT $IN_VERSION $IN_BRANCH"
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.ACCESS_KEY }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.SECRET_ACCESS }}
           AWS_REGION: "us-west-2"
           ASPOSE_REPO_CI: ${{ secrets.ASPOSE_REPO_CI }}
+          JAVA_CEPH_LIVE_ADDRESS: ${{ secrets.JAVA_CEPH_LIVE_ADDRESS }}
+          JAVA_CEPH_LIVE_BUCKET: ${{ secrets.JAVA_CEPH_LIVE_BUCKET }}
+          JAVA_CEPH_QA_ADDRESS: ${{ secrets.JAVA_CEPH_QA_ADDRESS }}
+          JAVA_CEPH_QA_BUCKET: ${{ secrets.JAVA_CEPH_QA_BUCKET }}
