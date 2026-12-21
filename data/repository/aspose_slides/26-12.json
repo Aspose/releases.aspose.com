@@ -12,6 +12,9 @@
     "name" : "aspose-slides-26.12-android.via.java.jar",
     "classifier" : "android.via.java"
   }, {
+    "size" : "1 KB",
+    "name" : "aspose-slides-26.12-android.via.java.pom"
+  }, {
     "size" : "4 MB",
     "name" : "aspose-slides-26.12-javadoc.jar",
     "classifier" : "javadoc"
