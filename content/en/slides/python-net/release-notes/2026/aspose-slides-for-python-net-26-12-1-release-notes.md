@@ -18,4 +18,4 @@ This page contains release notes for [Aspose.Slides for Python via .NET 26.12.1]
 
 ## Internal changes
 
-.NET runtime version was updated to the latest patch 10.0.16 due to incorporate .NET security patches.
+.NET runtime version was updated to the latest patch 10.0.16 to incorporate .NET security patches.
