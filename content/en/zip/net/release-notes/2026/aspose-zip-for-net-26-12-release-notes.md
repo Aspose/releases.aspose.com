@@ -26,7 +26,7 @@ This page contains release notes information for [Aspose.ZIP for .NET 26.12](htt
 |ZIPNET-1505|Correct exception tracking and propagation during parallel compression of a ZIP archive.|Bug|
 |ZIPNET-1508|Fixed TAR extraction for archives with null characters in their headers.|Bug|
 |ZIPNET-1511|Dispose of the source streams if initialization of either the 7z archive or the Apple archive fails.|Enhancement|
-|ZIPNET-1511|Fixed an issue where the central directory offset of the first header could be incorrect in multi-volume ZIP archives.|Bug|
+|ZIPNET-1512|Fixed an issue where the central directory offset of the first header could be incorrect in multi-volume ZIP archives.|Bug|
 
 ## **Public API and Backwards Incompatible Changes**
 
