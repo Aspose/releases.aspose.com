@@ -10,7 +10,7 @@ type: "repository"
 layout: "release"
 hideChildren: false
 toc: true
-family_listing_page_title: "Aspose.Page for Java 26.8 Release Notes"
+family_listing_page_title: "Aspose.Page for Java 26.11 Release Notes"
 ---
 
 {{% alert color="primary" %}}
