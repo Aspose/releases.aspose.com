@@ -15,10 +15,10 @@ menuItemWithNoContent: false
 
 {{% alert color="primary" %}}
 
-This page contains release notes information
-for [Aspose.BarCode for Java 26.12](https://releases.aspose.com/barcode/java/26-12/).
+Release notes for [Aspose.BarCode for Java 26.12](https://releases.aspose.com/barcode/java/26-12/).
 
 {{% /alert %}}
+
 ### All Changes
 
 | Key              | Summary                                                                         | Category    |
@@ -35,6 +35,12 @@ for [Aspose.BarCode for Java 26.12](https://releases.aspose.com/barcode/java/26-
 
 ### Public API changes
 
+#### Upgrading from 26.11
+
+This release includes breaking changes. Recompile applications and dependent libraries that use the changed APIs against Aspose.BarCode for Java 26.12. Replacing the JAR alone can cause a `NoSuchMethodError`, for example when calling `QrParameters.setECIEncoding` or `HIBCPASCodetext.getRecords`.
+
+If your code stores ECI or HIBC PAS values as integers, use `fromValue(int)` when calling the new API and `getValue()` when writing an integer. The existing numeric values are unchanged. Use the named constants directly where possible.
+
 #### ISO/IEC 15415 quality calculation for QR Code
 
 Aspose.BarCode for Java 26.12 adds ISO/IEC 15415 quality calculation for QR Code during recognition. The results include an overall quality grade and individual grades for evaluating symbol quality.
@@ -43,11 +49,11 @@ Set `BarcodeSettings.setCalculateSymbolQuality(true)` to enable the calculation.
 
 The `getGrade()` method provides the overall quality grade from 0 (lowest) to 4 (highest). Individual grades are available through `getDecode()`, `getSymbolContrast()`, `getModulation()`, `getFixedPatternDamage()`, `getGridNonuniformity()`, `getAxialNonuniformity()`, `getUnusedErrorCorrection()`, `getPrintGrowthX()`, and `getPrintGrowthY()`. The `getDetailedGrades()` method returns a `Map<String, Double>` containing additional check names and their grades, including symbology-specific checks.
 
-All new APIs belong to the `com.aspose.barcode.barcoderecognition` package.
+The new QR Code quality APIs are in the `com.aspose.barcode.barcoderecognition` package.
 
 **Example**
 
-The following example reads QR Codes from qr-codes.png and prints the available ISO/IEC 15415 quality grades.
+The following example reads QR Codes from `qr-codes.png` and prints the available ISO/IEC 15415 quality grades.
 
 ```java
 import com.aspose.barcode.barcoderecognition.*;
@@ -60,41 +66,41 @@ public class Iso15415QualityExample {
             DecodeType.QR
         );
 
-        reader.getBarcodeSettings().setCalculateSymbolQuality(true);
+            reader.getBarcodeSettings().setCalculateSymbolQuality(true);
 
-        for (BarCodeResult result : reader.readBarCodes()) {
-            System.out.println("Barcode: " + result.getCodeText());
+            for (BarCodeResult result : reader.readBarCodes()) {
+                System.out.println("Barcode: " + result.getCodeText());
 
-            Iso15415Quality quality =
-                result.getIsoSymbolQuality() == null
-                    ? null
-                    : result.getIsoSymbolQuality().getTwoDimensional();
+                Iso15415Quality quality =
+                    result.getIsoSymbolQuality() == null
+                        ? null
+                        : result.getIsoSymbolQuality().getTwoDimensional();
 
-            if (quality == null) {
-                System.out.println("No 2D quality result is available.");
-                continue;
+                if (quality == null) {
+                    System.out.println("No 2D quality result is available.");
+                    continue;
+                }
+
+                System.out.println("Overall grade: " + quality.getGrade());
+                System.out.println("Decode: " + quality.getDecode());
+                System.out.println("Symbol contrast: " + quality.getSymbolContrast());
+                System.out.println("Modulation: " + quality.getModulation());
+                System.out.println("Fixed pattern damage: " + quality.getFixedPatternDamage());
+                System.out.println("Grid nonuniformity: " + quality.getGridNonuniformity());
+                System.out.println("Axial nonuniformity: " + quality.getAxialNonuniformity());
+                System.out.println("Unused error correction: " + quality.getUnusedErrorCorrection());
+                System.out.println("Horizontal print growth: " + quality.getPrintGrowthX());
+                System.out.println("Vertical print growth: " + quality.getPrintGrowthY());
+
+                for (Map.Entry<String, Double> grade : quality.getDetailedGrades().entrySet()) {
+                    System.out.println(grade.getKey() + ": " + grade.getValue());
+                }
             }
-
-            System.out.println("Overall grade: " + quality.getGrade());
-            System.out.println("Decode: " + quality.getDecode());
-            System.out.println("Symbol contrast: " + quality.getSymbolContrast());
-            System.out.println("Modulation: " + quality.getModulation());
-            System.out.println("Fixed pattern damage: " + quality.getFixedPatternDamage());
-            System.out.println("Grid nonuniformity: " + quality.getGridNonuniformity());
-            System.out.println("Axial nonuniformity: " + quality.getAxialNonuniformity());
-            System.out.println("Unused error correction: " + quality.getUnusedErrorCorrection());
-            System.out.println("Horizontal print growth: " + quality.getPrintGrowthX());
-            System.out.println("Vertical print growth: " + quality.getPrintGrowthY());
-
-            for (Map.Entry<String, Double> grade : quality.getDetailedGrades().entrySet()) {
-                System.out.println(grade.getKey() + ": " + grade.getValue());
-            }
-        }
     }
 }
 ```
 
-The following APIs have been added to expose the ISO/IEC 15415 quality results:
+**New quality APIs**
 
 - Added method com.aspose.barcode.barcoderecognition.IsoSymbolQuality.getTwoDimensional()
 - Added class com.aspose.barcode.barcoderecognition.Iso15415Quality
@@ -122,16 +128,16 @@ The following APIs have been added to expose the ISO/IEC 15415 quality results:
 
 #### ECIEncodings migrated to a native Java enum
 
-`com.aspose.barcode.generation.ECIEncodings` is now a native Java enum. All methods that accepted an ECI encoding as `int` now accept an `ECIEncodings` value, and the corresponding getters return `ECIEncodings`. To convert an integer value to an enum constant, use `ECIEncodings.fromValue(int)`. To get the integer value, use `getValue()`.
+`com.aspose.barcode.generation.ECIEncodings` is now a native Java enum. The methods listed below now use `ECIEncodings` in place of `int`. The signature of `HanXinExtCodetextBuilder.addECI(String, int)` is unchanged. It still accepts a numeric ECI assignment, such as `ECIEncodings.UTF8.getValue()`. To convert an integer value to an enum constant, use `ECIEncodings.fromValue(int)`. To get the integer value, use `getValue()`.
 
-The following APIs have been added:
+**Added methods**
 
 - Added method com.aspose.barcode.generation.ECIEncodings.values()
 - Added method com.aspose.barcode.generation.ECIEncodings.valueOf(String)
 - Added method com.aspose.barcode.generation.ECIEncodings.getValue()
 - Added method com.aspose.barcode.generation.ECIEncodings.fromValue(int)
 
-The following APIs have been changed:
+**Changed signatures**
 
 - Changed method com.aspose.barcode.complexbarcode.MaxiCodeCodetext.setECIEncoding(int) to setECIEncoding(ECIEncodings)
 - Changed method com.aspose.barcode.generation.AztecParameters.setECIEncoding(int) to setECIEncoding(ECIEncodings)
@@ -154,11 +160,26 @@ The following APIs have been changed:
 - Changed return type of method com.aspose.barcode.generation.Pdf417Parameters.getMacroPdf417ECIEncoding() from int to ECIEncodings
 - Changed return type of method com.aspose.barcode.generation.QrParameters.getECIEncoding() from int to ECIEncodings
 
+The following methods in `com.aspose.barcode.barcodecontrol` also use `ECIEncodings` instead of `int`.
+
+- Changed method com.aspose.barcode.barcodecontrol.AztecParametersUI.setECIEncoding(int) to setECIEncoding(ECIEncodings)
+- Changed method com.aspose.barcode.barcodecontrol.DataMatrixParametersUI.setECIEncoding(int) to setECIEncoding(ECIEncodings)
+- Changed method com.aspose.barcode.barcodecontrol.HanXinParametersUI.setECIEncoding(int) to setECIEncoding(ECIEncodings)
+- Changed method com.aspose.barcode.barcodecontrol.Pdf417ParametersUI.setECIEncoding(int) to setECIEncoding(ECIEncodings)
+- Changed method com.aspose.barcode.barcodecontrol.QrParametersUI.setECIEncoding(int) to setECIEncoding(ECIEncodings)
+- Changed method com.aspose.barcode.barcodecontrol.Pdf417ParametersUI.setMacroPdf417ECIEncoding(int) to setMacroPdf417ECIEncoding(ECIEncodings)
+- Changed return type of method com.aspose.barcode.barcodecontrol.AztecParametersUI.getECIEncoding() from int to ECIEncodings
+- Changed return type of method com.aspose.barcode.barcodecontrol.DataMatrixParametersUI.getECIEncoding() from int to ECIEncodings
+- Changed return type of method com.aspose.barcode.barcodecontrol.HanXinParametersUI.getECIEncoding() from int to ECIEncodings
+- Changed return type of method com.aspose.barcode.barcodecontrol.Pdf417ParametersUI.getECIEncoding() from int to ECIEncodings
+- Changed return type of method com.aspose.barcode.barcodecontrol.QrParametersUI.getECIEncoding() from int to ECIEncodings
+- Changed return type of method com.aspose.barcode.barcodecontrol.Pdf417ParametersUI.getMacroPdf417ECIEncoding() from int to ECIEncodings
+
 #### HIBCPASDataLocation and HIBCPASDataType migrated to native Java enums
 
 `com.aspose.barcode.complexbarcode.HIBCPASDataLocation` and `com.aspose.barcode.complexbarcode.HIBCPASDataType` are now native Java enums. Methods that accepted these values as `int` now accept the corresponding enum, and the corresponding getters return the enum. To convert an integer value to an enum constant, use `fromValue(int)`. To get the integer value, use `getValue()`.
 
-The following APIs have been added:
+**Added methods**
 
 - Added method com.aspose.barcode.complexbarcode.HIBCPASDataLocation.values()
 - Added method com.aspose.barcode.complexbarcode.HIBCPASDataLocation.valueOf(String)
@@ -169,7 +190,7 @@ The following APIs have been added:
 - Added method com.aspose.barcode.complexbarcode.HIBCPASDataType.getValue()
 - Added method com.aspose.barcode.complexbarcode.HIBCPASDataType.fromValue(int)
 
-The following APIs have been changed:
+**Changed signatures**
 
 - Changed method com.aspose.barcode.complexbarcode.HIBCPASCodetext.setDataLocation(int) to setDataLocation(HIBCPASDataLocation)
 - Changed method com.aspose.barcode.complexbarcode.HIBCPASCodetext.addRecord(int, String) to addRecord(HIBCPASDataType, String)
@@ -178,30 +199,36 @@ The following APIs have been changed:
 - Changed return type of method com.aspose.barcode.complexbarcode.HIBCPASCodetext.getDataLocation() from int to HIBCPASDataLocation
 - Changed return type of method com.aspose.barcode.complexbarcode.HIBCPASRecord.getDataType() from int to HIBCPASDataType
 
+#### HIBC PAS record list
+
+`HIBCPASCodetext.getRecords()` now returns a standard Java list. Use `get(index)` to access a record by position.
+
+- Changed return type of method com.aspose.barcode.complexbarcode.HIBCPASCodetext.getRecords() from the internal list type to `java.util.List<HIBCPASRecord>`
+
 #### Mailmark class property naming
 
 The mail class property of Mailmark codetext classes is now available through `getMailClass()` and `setMailClass(String)`. The previous accessors are marked as deprecated. Use the new methods instead.
 
-The following APIs have been added:
+**Added methods**
 
 - Added method com.aspose.barcode.complexbarcode.MailmarkCodetext.getMailClass()
 - Added method com.aspose.barcode.complexbarcode.MailmarkCodetext.setMailClass(String)
 - Added method com.aspose.barcode.complexbarcode.Mailmark2DCodetext.getMailClass()
 - Added method com.aspose.barcode.complexbarcode.Mailmark2DCodetext.setMailClass(String)
 
-The following APIs have been deprecated:
+**Deprecated methods**
 
 - Deprecated method com.aspose.barcode.complexbarcode.MailmarkCodetext.getClass_(), use `getMailClass()` instead
 - Deprecated method com.aspose.barcode.complexbarcode.MailmarkCodetext.setClass(String), use `setMailClass(String)` instead
 - Deprecated method com.aspose.barcode.complexbarcode.Mailmark2DCodetext.getclass(), use `getMailClass()` instead
 - Deprecated method com.aspose.barcode.complexbarcode.Mailmark2DCodetext.setclass(String), use `setMailClass(String)` instead
 
-#### Removed redundant members from the public API
+#### Removed public API members
 
-The following redundant members have been removed from the public API:
-
-- Removed enum com.aspose.barcode.generation.StringAlignment
+- Removed enum com.aspose.barcode.generation.StringAlignment. Use `TextAlignment` for caption and code text alignment.
 - Removed method com.aspose.barcode.complexbarcode.GS1Codetext.getBarcodeType_Rename_Namesake() (use `getBarcodeType()` instead)
+-
 - Removed method com.aspose.barcode.complexbarcode.GS1DigitalLink.getBarcodeType_Rename_Namesake() (use `getBarcodeType()` instead)
 - Removed constructor com.aspose.barcode.barcoderecognition.IsoSymbolQuality()
+- 
 - Removed method com.aspose.barcode.barcoderecognition.Quadrangle.clone()
