@@ -227,8 +227,4 @@ The mail class property of Mailmark codetext classes is now available through `g
 
 - Removed enum com.aspose.barcode.generation.StringAlignment. Use `TextAlignment` for caption and code text alignment.
 - Removed method com.aspose.barcode.complexbarcode.GS1Codetext.getBarcodeType_Rename_Namesake() (use `getBarcodeType()` instead)
--
-- Removed method com.aspose.barcode.complexbarcode.GS1DigitalLink.getBarcodeType_Rename_Namesake() (use `getBarcodeType()` instead)
-- Removed constructor com.aspose.barcode.barcoderecognition.IsoSymbolQuality()
-- 
 - Removed method com.aspose.barcode.barcoderecognition.Quadrangle.clone()
