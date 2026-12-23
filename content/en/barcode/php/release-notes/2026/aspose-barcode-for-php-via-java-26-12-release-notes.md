@@ -17,6 +17,8 @@ menuItemWithNoContent: false
 
 This page contains release notes information for [Aspose.BarCode for PHP via Java 26.12](https://releases.aspose.com/barcode/php/new-releases/aspose.barcode-for-php-via-java-26.12/).
 
+{{% /alert %}}
+
 ## All Changes
 
 - **BARCODENET-39667** - Implement ISO/IEC 15415 quality calculation for QR Code *(Task)*
@@ -35,13 +37,13 @@ This page contains release notes information for [Aspose.BarCode for PHP via Jav
 
 **Migration to PHP 8.3**
 
-Starting with Aspose.BarCode for PHP via Java 26.12, the minimum supported PHP version is PHP 8.3. Version 26.11 was the last release to support PHP 7.4.
+Starting with Aspose.BarCode for PHP via Java 26.12, the minimum supported PHP version is PHP 8.3. Version 26.11 was the last release to support earlier PHP versions, starting from PHP 7.4.
 
 **ECI encodings**
 
 The PHP API continues to use integer constants from `Aspose\Barcode\Generation\ECIEncodings`. The `HanXinExtCodetextBuilder::addECI(string $text, int $encoding)` method accepts a numeric ECI assignment, such as `ECIEncodings::UTF8`.
 
-XML configuration files exported by version 26.11 may require an update before they can be imported in version 26.12. See **XML serialization compatibility changes (BARCODEJAVA-2526)** below.
+XML configuration files exported by version 26.11 can be imported in version 26.12 without changes. See **XML serialization changes (BARCODEJAVA-2526)** below.
 
 **HIBC PAS record list**
 
@@ -89,45 +91,50 @@ use Aspose\Barcode\Recognition\DecodeType;
 
 require_once __DIR__ . "/vendor/autoload.php";
 
-$reader = new BarCodeReader(
-    "qr-codes.png",
-    null,
-    DecodeType::QR
-);
+function iso15415QualityExample(): void
+{
+    $reader = new BarCodeReader(
+        "qr-codes.png",
+        null,
+        DecodeType::QR
+    );
 
-$reader->getBarcodeSettings()->setCalculateSymbolQuality(true);
+    $reader->getBarcodeSettings()->setCalculateSymbolQuality(true);
 
-foreach ($reader->readBarCodes() as $result) {
-    echo "Barcode: " . $result->getCodeText() . PHP_EOL;
+    foreach ($reader->readBarCodes() as $result) {
+        echo "Barcode: " . $result->getCodeText() . PHP_EOL;
 
-    $symbolQuality = $result->getIsoSymbolQuality();
-    if ($symbolQuality === null) {
-        echo "No ISO symbol quality result is available." . PHP_EOL;
-        continue;
-    }
+        $symbolQuality = $result->getIsoSymbolQuality();
+        if ($symbolQuality === null) {
+            echo "No ISO symbol quality result is available." . PHP_EOL;
+            continue;
+        }
 
-    $quality = $symbolQuality->getTwoDimensional();
-    if ($quality === null) {
-        echo "No 2D quality result is available." . PHP_EOL;
-        continue;
-    }
+        $quality = $symbolQuality->getTwoDimensional();
+        if ($quality === null) {
+            echo "No 2D quality result is available." . PHP_EOL;
+            continue;
+        }
 
-    echo "Overall grade: " . $quality->getGrade() . PHP_EOL;
-    echo "Decode: " . $quality->getDecode() . PHP_EOL;
-    echo "Symbol contrast: " . $quality->getSymbolContrast() . PHP_EOL;
-    echo "Modulation: " . $quality->getModulation() . PHP_EOL;
-    echo "Fixed pattern damage: " . $quality->getFixedPatternDamage() . PHP_EOL;
-    echo "Axial nonuniformity: " . $quality->getAxialNonuniformity() . PHP_EOL;
-    echo "Grid nonuniformity: " . $quality->getGridNonuniformity() . PHP_EOL;
-    echo "Unused error correction: " . $quality->getUnusedErrorCorrection() . PHP_EOL;
-    echo "Horizontal print growth: " . $quality->getPrintGrowthX() . PHP_EOL;
-    echo "Vertical print growth: " . $quality->getPrintGrowthY() . PHP_EOL;
-    echo "Detailed grades:" . PHP_EOL;
+        echo "Overall grade: " . $quality->getGrade() . PHP_EOL;
+        echo "Decode: " . $quality->getDecode() . PHP_EOL;
+        echo "Symbol contrast: " . $quality->getSymbolContrast() . PHP_EOL;
+        echo "Modulation: " . $quality->getModulation() . PHP_EOL;
+        echo "Fixed pattern damage: " . $quality->getFixedPatternDamage() . PHP_EOL;
+        echo "Axial nonuniformity: " . $quality->getAxialNonuniformity() . PHP_EOL;
+        echo "Grid nonuniformity: " . $quality->getGridNonuniformity() . PHP_EOL;
+        echo "Unused error correction: " . $quality->getUnusedErrorCorrection() . PHP_EOL;
+        echo "Horizontal print growth: " . $quality->getPrintGrowthX() . PHP_EOL;
+        echo "Vertical print growth: " . $quality->getPrintGrowthY() . PHP_EOL;
+        echo "Detailed grades:" . PHP_EOL;
 
-    foreach ($quality->getDetailedGrades() ?? [] as $name => $grade) {
-        echo $name . ": " . $grade . PHP_EOL;
+        foreach ($quality->getDetailedGrades() ?? [] as $name => $grade) {
+            echo $name . ": " . $grade . PHP_EOL;
+        }
     }
 }
+
+iso15415QualityExample();
 ~~~
 
 ### Added Public APIs
@@ -182,15 +189,15 @@ The mail class property of the Mailmark codetext classes is now available throug
 - Deprecated method `Mailmark2DCodetext::getClass_()`, use `Mailmark2DCodetext::getMailClass()` instead
 - Deprecated method `Mailmark2DCodetext::setClass_(string $value)`, use `Mailmark2DCodetext::setMailClass(string $value)` instead
 
-### Removed Redundant Members from the Public API
+### Rename_Namesake Suffix
 
-`GS1DigitalLink::getBarcodeType_Rename_Namesake()` is unavailable in version 26.12. Use `GS1DigitalLink::getBarcodeType()` instead.
-
-`GS1Codetext::getBarcodeType_Rename_Namesake()` remains available as an alias for `GS1Codetext::getBarcodeType()`.
+The PHP API is not changed by BARCODEJAVA-2538. `GS1Codetext::getBarcodeType_Rename_Namesake()` remains available as an alias for `GS1Codetext::getBarcodeType()`. Use `getBarcodeType()` in new code.
 
 ### HanXinModes Class Added to the Public API
 
-The `HanXinModes` class, which represents the Han Xin Code encoding modes, is now part of the public API in the `Aspose\Barcode\Generation` namespace. It is recommended to use `HanXinModes::AUTO` with ASCII / Chinese characters or `HanXinModes::UNICODE` for Unicode characters.
+The `HanXinModes` class, which represents the Han Xin Code encoding modes, is now part of the public API in the `Aspose\Barcode\Generation` namespace.
+
+The `HanXinParameters::setEncodeMode(int $value)` method still accepts constants of the `HanXinEncodeMode` class. The values of the two classes differ, so do not pass `HanXinModes` constants to this method.
 
 **HanXinModes**
 
@@ -210,7 +217,7 @@ The `HanXinModes` class, which represents the Han Xin Code encoding modes, is no
 
 ### DataMatrixEccType Values
 
-The constants of the `Aspose\Barcode\Generation\DataMatrixEccType` class are now defined as integers.
+The constants of the `Aspose\Barcode\Generation\DataMatrixEccType` class are now defined as integers. In version 26.11, they were defined as strings, for example `"6"`. Update the code that strictly compares these constants with strings. Strict comparison with the result of `DataMatrixParameters::getEccType()`, which returns `int`, now works.
 
 **DataMatrixEccType**
 
@@ -222,54 +229,9 @@ The constants of the `Aspose\Barcode\Generation\DataMatrixEccType` class are now
 - `DataMatrixEccType::ECC_140` (5)
 - `DataMatrixEccType::ECC_200` (6)
 
-## XML serialization compatibility changes (BARCODEJAVA-2526)
+## XML serialization changes (BARCODEJAVA-2526)
 
-**Breaking Change**
-
-Following the migration of `ECIEncodings` from integer constants to a native Java enum in the underlying Java library, the XML serialization format for certain ECI encoding values has changed.
-
-XML configuration files generated by Aspose.BarCode for PHP via Java 26.11 may require an update before they can be imported using `BarcodeGenerator::importFromXml($resource)` in version 26.12.
-
-The following barcode symbologies are affected:
-
-- QR
-- Aztec
-- PDF417
-- DotCode
-
-The following ECI encoding values are affected:
-
-- `ECIEncodings::GB2312`
-- `ECIEncodings::GBK`
-- `ECIEncodings::UTF16LE`
-- `ECIEncodings::UTF32BE`
-- `ECIEncodings::UTF32LE`
-- `ECIEncodings::INVARIANT`
-- `ECIEncodings::BINARY`
-
-In version 26.11, these ECI encoding values were serialized as numeric values.
-
-**Previous XML format**
-
-~~~ xml
-<ECIEncoding>31</ECIEncoding>
-~~~
-
-Starting with version 26.12, the corresponding enum constant names are expected during XML deserialization.
-
-**Updated XML format**
-
-~~~ xml
-<ECIEncoding>GBK</ECIEncoding>
-~~~
-
-Importing an existing XML configuration containing these numeric values may result in a `BarcodeException` with a `No enum constant` error from the underlying Java library.
-
-The same compatibility issue applies to the `Pdf417MacroECIEncoding` XML element.
-
-**Migration instructions**
-
-Applications using previously exported XML configuration files should replace the following numeric values with their corresponding encoding names in the affected `ECIEncoding` and `Pdf417MacroECIEncoding` XML elements.
+`BarcodeGenerator::exportToXml()` now writes the following ECI encodings by name for QR, Aztec, PDF417, and DotCode barcodes. Version 26.11 wrote them as numbers.
 
 - `29` → `GB2312`
 - `31` → `GBK`
@@ -279,19 +241,18 @@ Applications using previously exported XML configuration files should replace th
 - `170` → `INVARIANT`
 - `899` → `BINARY`
 
-The corresponding encoding name can be obtained using the following PHP code.
+**Previous XML format**
 
-~~~ php
-<?php
-
-use Aspose\Barcode\Generation\ECIEncodings;
-
-require_once __DIR__ . "/vendor/autoload.php";
-
-$encodings = new ReflectionClass(ECIEncodings::class);
-$encodingName = array_search(31, $encodings->getConstants(), true);
+~~~ xml
+<ECIEncoding>31</ECIEncoding>
 ~~~
 
-Alternatively, the affected XML configuration files can be regenerated using Aspose.BarCode for PHP via Java 26.12.
+**Updated XML format**
 
-XML configuration files generated by version 26.12 are fully compatible with the updated ECI encoding serialization format.
+~~~ xml
+<ECIEncoding>GBK</ECIEncoding>
+~~~
+
+The same change applies to the `Pdf417MacroECIEncoding` XML element.
+
+`BarcodeGenerator::importFromXml($resource)` accepts both formats, so XML files exported by version 26.11 do not require an update. XML files exported by version 26.12 with one of these encodings cannot be imported by version 26.11.
