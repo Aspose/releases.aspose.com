@@ -4,7 +4,7 @@ slug: "aspose-barcode-for-node-js-via-java-26-12-release-notes"
 linktitle: "Aspose.BarCode for Node.js via Java 26.12"
 title: "Aspose.BarCode for Node.js via Java 26.12"
 weight: 800
-description: "Aspose.BarCode for Node.js via Java 26.12 – ISO/IEC 15416 quality calculation for 1D barcodes and Node.js support updates."
+description: "Aspose.BarCode for Node.js via Java 26.12 – ISO/IEC 15415 quality calculation for QR Code and Node.js support updates."
 type: "repository"
 layout: "release"
 hideChildren: false
@@ -27,15 +27,16 @@ Users running Node.js 20 should upgrade to Node.js 22 or later before updating t
 
 ### All Changes
 
-| Key | Summary | Category |
-|---|---|---|
-| BARCODENET-39667 | Implement ISO/IEC 15415 quality calculation for QR Code | Task |
+| Key              | Summary                                                                         | Category    |
+|------------------|---------------------------------------------------------------------------------|-------------|
+| BARCODENET-39667 | Implement ISO/IEC 15415 quality calculation for QR Code                         | Task        |
+| BARCODEJAVA-2526 | Migrate ECIEncodings to Native Java Enum                                        | Enhancement |
 | BARCODEJAVA-2538 | Remove Redundant Porter-Generated Rename_Namesake Suffixes from Public Java API | Enhancement |
-| BARCODEJAVA-2539 | Fix Mailmark Class Property Naming in Public Java API | Enhancement |
-| BARCODEJAVA-2555 | Customize public API and remove redundant members | Enhancement |
-| BARCODEJAVA-2570 | Replace public fields with getters/setters in Iso15415Quality | Enhancement |
-| BARCODEJS-802 | Migrate Aspose.BarCode for Node.js via Java from Node.js 20 to Node.js 22 | Enhancement |
-| BARCODEJS-803 | Add HanXinModes enum to public API | Bug |
+| BARCODEJAVA-2539 | Fix Mailmark Class Property Naming in Public Java API                           | Enhancement |
+| BARCODEJAVA-2555 | Customize public API and remove redundant members                               | Enhancement |
+| BARCODEJAVA-2570 | Replace public fields with getters/setters in Iso15415Quality                   | Enhancement |
+| BARCODEJS-802    | Migrate Aspose.BarCode for Node.js via Java from Node.js 20 to Node.js 22       | Enhancement |
+| BARCODEJS-803    | Add HanXinModes enum to public API                                              | Bug         |
 
 ### Public API Changes
 
@@ -73,45 +74,49 @@ The following example demonstrates how to enable ISO/IEC 15415 quality calculati
 const { asposebarcode } = require("aspose.barcode");
 const { BarCodeReader, DecodeType } = asposebarcode.recognition;
 
-const reader = new BarCodeReader(
-    "qr-codes.png",
-    null,
-    DecodeType.QR
-);
+function iso15415QualityExample() {
+    const reader = new BarCodeReader(
+        "qr-codes.png",
+        null,
+        DecodeType.QR
+    );
 
-reader.getBarcodeSettings().setCalculateSymbolQuality(true);
+    reader.getBarcodeSettings().setCalculateSymbolQuality(true);
 
-const results = reader.readBarCodes();
+    const results = reader.readBarCodes();
 
-for (const result of results) {
-    console.log("Barcode:", result.getCodeText());
+    for (const result of results) {
+        console.log("Barcode:", result.getCodeText());
 
-    const symbolQuality = result.getIsoSymbolQuality();
+        const symbolQuality = result.getIsoSymbolQuality();
 
-    if (symbolQuality == null) {
-        console.log("No ISO symbol quality result is available.");
-        continue;
+        if (symbolQuality == null) {
+            console.log("No ISO symbol quality result is available.");
+            continue;
+        }
+
+        const quality = symbolQuality.getTwoDimensional();
+
+        if (quality == null) {
+            console.log("No 2D quality result is available.");
+            continue;
+        }
+
+        console.log("Overall grade:", quality.getGrade());
+        console.log("Decode:", quality.getDecode());
+        console.log("Symbol contrast:", quality.getSymbolContrast());
+        console.log("Modulation:", quality.getModulation());
+        console.log("Fixed pattern damage:", quality.getFixedPatternDamage());
+        console.log("Axial nonuniformity:", quality.getAxialNonuniformity());
+        console.log("Grid nonuniformity:", quality.getGridNonuniformity());
+        console.log("Unused error correction:", quality.getUnusedErrorCorrection());
+        console.log("Horizontal print growth:", quality.getPrintGrowthX());
+        console.log("Vertical print growth:", quality.getPrintGrowthY());
+        console.log("Detailed grades:", quality.getDetailedGrades());
     }
-
-    const quality = symbolQuality.getTwoDimensional();
-
-    if (quality == null) {
-        console.log("No 2D quality result is available.");
-        continue;
-    }
-
-    console.log("Overall grade:", quality.getGrade());
-    console.log("Decode:", quality.getDecode());
-    console.log("Symbol contrast:", quality.getSymbolContrast());
-    console.log("Modulation:", quality.getModulation());
-    console.log("Fixed pattern damage:", quality.getFixedPatternDamage());
-    console.log("Axial nonuniformity:", quality.getAxialNonuniformity());
-    console.log("Grid nonuniformity:", quality.getGridNonuniformity());
-    console.log("Unused error correction:", quality.getUnusedErrorCorrection());
-    console.log("Horizontal print growth:", quality.getPrintGrowthX());
-    console.log("Vertical print growth:", quality.getPrintGrowthY());
-    console.log("Detailed grades:", quality.getDetailedGrades());
 }
+
+iso15415QualityExample();
 ```
 
 #### Added Public APIs
@@ -166,16 +171,15 @@ The mail class property of the Mailmark codetext classes is now available throug
 - Deprecated method `Mailmark2DCodetext.getClass_()`, use `getMailClass()` instead
 - Deprecated method `Mailmark2DCodetext.setClass_(value)`, use `setMailClass(value)` instead
 
-#### Removed Redundant Members from the Public API
+#### Rename_Namesake Suffix
 
-The following redundant members have been removed from the public API:
-
-- Removed method `GS1Codetext.getBarcodeType_Rename_Namesake()`
-- Removed method `GS1DigitalLink.getBarcodeType_Rename_Namesake()`
+The Node.js API is not changed by BARCODEJAVA-2538. The `GS1Codetext` and `GS1DigitalLink` classes provide the `getBarcodeType()` method, as in version 26.11.
 
 #### HanXinModes Enum Added to the Public API
 
 The `HanXinModes` enumeration, which represents the Han Xin Code encoding mode, is now part of the public API in the `asposebarcode.generation` namespace. It is recommended to use `AUTO` with ASCII / Chinese characters or `UNICODE` for Unicode characters.
+
+The `HanXinParameters.setEncodeMode(value)` method still accepts members of the `HanXinEncodeMode` enumeration. The values of the two enumerations differ, so do not pass `HanXinModes` members to this method.
 
 **HanXinModes**
 
@@ -193,19 +197,9 @@ The `HanXinModes` enumeration, which represents the Han Xin Code encoding mode, 
 - Added enum member `HanXinModes.GS_1` (10)
 - Added enum member `HanXinModes.URI` (11)
 
-### XML configuration compatibility changes (BARCODEJAVA-2526)
+### XML serialization changes (BARCODEJAVA-2526)
 
-**Breaking Change**
-
-Following changes to the ECI encoding serialization format in the underlying Java library, XML configuration files generated by version 26.11 may require an update before they can be imported in version 26.12.
-
-This change affects QR, Aztec, PDF417, and DotCode barcodes using certain ECI encoding values.
-
-Previously, these ECI encoding values were serialized as numeric values. Starting with version 26.12, the corresponding encoding names are expected during XML deserialization.
-
-**Migration instructions**
-
-Applications using previously exported XML configuration files should replace the following numeric values with their corresponding encoding names in the affected `ECIEncoding` and `Pdf417MacroECIEncoding` XML elements:
+`BarcodeGenerator.exportToXml(filePath)` now writes the following ECI encodings by name for QR, Aztec, PDF417, and DotCode barcodes. Version 26.11 wrote them as numbers.
 
 - `29` → `GB2312`
 - `31` → `GBK`
@@ -215,18 +209,20 @@ Applications using previously exported XML configuration files should replace th
 - `170` → `INVARIANT`
 - `899` → `BINARY`
 
-Previous XML format:
+**Previous XML format**
 
 ~~~ xml
 <ECIEncoding>31</ECIEncoding>
 ~~~
 
-Updated XML format:
+**Updated XML format**
 
 ~~~ xml
 <ECIEncoding>GBK</ECIEncoding>
 ~~~
 
-Alternatively, the affected XML configuration files can be regenerated using version 26.12.
+The same change applies to the `Pdf417MacroECIEncoding` XML element.
 
-XML configuration files generated by version 26.12 do not require any modifications.
+`BarcodeGenerator.importFromXml(filePath)` accepts both formats, so XML files exported by version 26.11 for these barcode types do not require an update. XML files exported by version 26.12 with one of these encodings cannot be imported by version 26.11.
+
+For Han Xin Code barcodes, version 26.11 wrote an empty `ECIEncoding` element for these encodings, and such files cannot be imported. Version 26.12 writes the encoding name and imports it correctly. Export the affected Han Xin Code configurations again with version 26.12.
