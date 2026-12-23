@@ -29,12 +29,12 @@ committed_by: "eugene.shashkov@aspose.com"
 
 ### Software Bill of Materials (SBOM)
 
-- {{< compliance-file relpath="/compliance-reports/zip/net/2026/26.12/aspose-zip-net-26.12_all_sboms.zip?t=1798060902" text="Download All SBOMs (ZIP)" download="true" >}} - 9.2 KB - *Last updated: December 23, 2026, 9:21 PM UTC*
+- {{< compliance-file relpath="/compliance-reports/zip/net/2026/26.12/aspose-zip-net-26.12_all_sboms.zip?t=1798061563" text="Download All SBOMs (ZIP)" download="true" >}} - 14.9 KB - *Last updated: December 23, 2026, 9:32 PM UTC*
 
 | Platform | CycloneDX JSON | CycloneDX XML | SPDX JSON | SPDX XML |
 |----------|----------------|---------------|-----------|----------|
-| .NET 10.0 | {{< compliance-file relpath="/compliance-reports/zip/net/2026/26.12/aspose-zip-net-26.12-net10.0_sbom-CycloneDX.json?t=1798060902" text="View JSON" >}} | {{< compliance-file relpath="/compliance-reports/zip/net/2026/26.12/aspose-zip-net-26.12-net10.0_sbom-CycloneDX.xml?t=1798060902" text="View XML" >}} | - | - |
-| .NET Standard 2.0 | {{< compliance-file relpath="/compliance-reports/zip/net/2026/26.12/aspose-zip-net-26.12-netstandard2.0_sbom-CycloneDX.json?t=1798060902" text="View JSON" >}} | {{< compliance-file relpath="/compliance-reports/zip/net/2026/26.12/aspose-zip-net-26.12-netstandard2.0_sbom-CycloneDX.xml?t=1798060902" text="View XML" >}} | - | - |
+| .NET 10.0 | {{< compliance-file relpath="/compliance-reports/zip/net/2026/26.12/aspose-zip-net-26.12-net10.0_sbom-CycloneDX.json?t=1798060902" text="View JSON" >}} | {{< compliance-file relpath="/compliance-reports/zip/net/2026/26.12/aspose-zip-net-26.12-net10.0_sbom-CycloneDX.xml?t=1798060902" text="View XML" >}} | {{< compliance-file relpath="/compliance-reports/zip/net/2026/26.12/aspose-zip-net-26.12-net10.0_sbom-SPDX.json?t=1798061563" text="View JSON" >}} | {{< compliance-file relpath="/compliance-reports/zip/net/2026/26.12/aspose-zip-net-26.12-net10.0_sbom-SPDX.xml?t=1798061563" text="View XML" >}} |
+| .NET Standard 2.0 | {{< compliance-file relpath="/compliance-reports/zip/net/2026/26.12/aspose-zip-net-26.12-netstandard2.0_sbom-CycloneDX.json?t=1798060902" text="View JSON" >}} | {{< compliance-file relpath="/compliance-reports/zip/net/2026/26.12/aspose-zip-net-26.12-netstandard2.0_sbom-CycloneDX.xml?t=1798060902" text="View XML" >}} | {{< compliance-file relpath="/compliance-reports/zip/net/2026/26.12/aspose-zip-net-26.12-netstandard2.0_sbom-SPDX.json?t=1798061563" text="View JSON" >}} | {{< compliance-file relpath="/compliance-reports/zip/net/2026/26.12/aspose-zip-net-26.12-netstandard2.0_sbom-SPDX.xml?t=1798061563" text="View XML" >}} |
 
 
 ### Security Weakness Coverage (CWE & OWASP)
