@@ -32,6 +32,7 @@ This page contains release notes information for [Aspose.BarCode for Python via 
 | BARCODEPYTHON-894 | Add HanXinModes enum to public API | Bug |
 | BARCODEPYTHON-902 | Fix BarCodeConfidence Enum Values in Python | Bug |
 | BARCODEPYTHON-903 | Fix HanXinVersion Enum Values in Python | Bug |
+| BARCODEPYTHON-906 | Function BarcodeGenerator.import_from_xml() fails for every XML file | Bug |
 
 ### Public API Changes
 
@@ -202,7 +203,7 @@ In version 26.11, reading `HanXinParameters.version` with its default value rais
 
 ### XML Import and Serialization Changes
 
-#### Fixed BarcodeGenerator.import_from_xml()
+#### Fixed BarcodeGenerator.import_from_xml() (BARCODEPYTHON-906)
 
 In version 26.11, `BarcodeGenerator.import_from_xml(resource)` raised a `BarCodeException` for every XML file. The method now imports XML files exported by versions 26.11 and 26.12.
 
