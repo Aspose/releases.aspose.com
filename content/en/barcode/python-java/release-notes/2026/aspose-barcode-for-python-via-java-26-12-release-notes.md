@@ -13,17 +13,18 @@ family_listing_page_title: "Aspose.BarCode for Python via Java 26.12"
 menuItemWithNoContent: false
 ---
 
-{{% alert color="primary" %}} 
+{{% alert color="primary" %}}
 
 This page contains release notes information for [Aspose.BarCode for Python via Java 26.12](https://releases.aspose.com/barcode/python-java/new-releases/aspose.barcode-for-python-via-java-26.12/).
 
 
-{{% /alert %}} 
+{{% /alert %}}
 ### All Changes
 
 | Key | Summary | Category |
 |---|---|---|
 | BARCODENET-39667 | Implement ISO/IEC 15415 quality calculation for QR Code | Task |
+| BARCODEJAVA-2526 | Migrate ECIEncodings to Native Java Enum | Enhancement |
 | BARCODEJAVA-2538 | Remove Redundant Porter-Generated Rename_Namesake Suffixes from Public Java API | Enhancement |
 | BARCODEJAVA-2539 | Fix Mailmark Class Property Naming in Public Java API | Enhancement |
 | BARCODEJAVA-2555 | Customize public API and remove redundant members | Enhancement |
@@ -42,7 +43,7 @@ The new functionality enables users to evaluate the quality of recognized QR Cod
 
 To enable quality calculation, set the `BarcodeSettings.calculate_symbol_quality` property to `True` on the barcode reader's settings object.
 
-The quality evaluation results can be accessed through `BarCodeResult.iso_symbol_quality`, followed by `IsoSymbolQuality.two_dimensional`, which returns an `Iso15415Quality` object.
+The quality evaluation results can be accessed through `BarCodeResult.iso_symbol_quality`, followed by `IsoSymbolQuality.two_dimensional`, which returns an `Iso15415Quality` object. `BarCodeResult.iso_symbol_quality` is `None` if the quality calculation is disabled. `IsoSymbolQuality.two_dimensional` is `None` if ISO/IEC 15415 grades are not available for the barcode.
 
 The overall quality grade is available through the `Iso15415Quality.grade` property and ranges from 0 (lowest) to 4 (highest).
 
@@ -60,46 +61,51 @@ The following quality parameters are available:
 
 Additional quality grades, including symbology-specific checks, are available through `Iso15415Quality.detailed_grades`.
 
-The new APIs are available in the `aspose.barcode.recognition` module.
+The new APIs are available in the `aspose_barcode.recognition` module.
 
 **Example**
 
 The following example demonstrates how to enable ISO/IEC 15415 quality calculation and retrieve quality grades for recognized QR Codes.
 
 ```python
-import aspose.barcode as barcode
+import aspose_barcode as barcode
 
-reader = barcode.recognition.BarCodeReader(
-    "qr-codes.png",
-    barcode.recognition.DecodeType.QR
-)
 
-reader.barcode_settings.calculate_symbol_quality = True
+def iso15415_quality_example():
+    reader = barcode.recognition.BarCodeReader(
+        "qr-codes.png",
+        barcode.recognition.DecodeType.QR
+    )
 
-for result in reader.read_barcodes():
-    print("Barcode:", result.code_text())
+    reader.barcode_settings.calculate_symbol_quality = True
 
-    symbol_quality = result.iso_symbol_quality
-    if symbol_quality is None:
-        print("No ISO symbol quality result is available.")
-        continue
+    for result in reader.read_barcodes():
+        print("Barcode:", result.code_text())
 
-    quality = symbol_quality.two_dimensional
-    if quality is None:
-        print("No 2D quality result is available.")
-        continue
+        symbol_quality = result.iso_symbol_quality
+        if symbol_quality is None:
+            print("No ISO symbol quality result is available.")
+            continue
 
-    print("Overall grade:", quality.grade)
-    print("Decode:", quality.decode)
-    print("Symbol contrast:", quality.symbol_contrast)
-    print("Modulation:", quality.modulation)
-    print("Fixed pattern damage:", quality.fixed_pattern_damage)
-    print("Axial nonuniformity:", quality.axial_nonuniformity)
-    print("Grid nonuniformity:", quality.grid_nonuniformity)
-    print("Unused error correction:", quality.unused_error_correction)
-    print("Horizontal print growth:", quality.print_growth_x)
-    print("Vertical print growth:", quality.print_growth_y)
-    print("Detailed grades:", quality.detailed_grades)
+        quality = symbol_quality.two_dimensional
+        if quality is None:
+            print("No 2D quality result is available.")
+            continue
+
+        print("Overall grade:", quality.grade)
+        print("Decode:", quality.decode)
+        print("Symbol contrast:", quality.symbol_contrast)
+        print("Modulation:", quality.modulation)
+        print("Fixed pattern damage:", quality.fixed_pattern_damage)
+        print("Axial nonuniformity:", quality.axial_nonuniformity)
+        print("Grid nonuniformity:", quality.grid_nonuniformity)
+        print("Unused error correction:", quality.unused_error_correction)
+        print("Horizontal print growth:", quality.print_growth_x)
+        print("Vertical print growth:", quality.print_growth_y)
+        print("Detailed grades:", quality.detailed_grades)
+
+
+iso15415_quality_example()
 ```
 
 #### Added Public APIs
@@ -112,7 +118,7 @@ The following APIs have been added to support ISO/IEC 15415 quality evaluation.
 
 **Iso15415Quality**
 
-- Added class `Iso15415Quality`
+- Added class `Iso15415Quality`. All its properties can be read and set
 - Added property `Iso15415Quality.grade`
 - Added property `Iso15415Quality.decode`
 - Added property `Iso15415Quality.symbol_contrast`
@@ -141,14 +147,26 @@ The mail class property of the Mailmark codetext classes is now available throug
 
 #### Removed Redundant Members from the Public API
 
-The following redundant members have been removed from the public API:
+The following redundant member has been removed from the public API. It did not work in version 26.11 and raised an `AttributeError`. Use `GS1DigitalLink.barcode_type` instead.
 
-- Removed member `GS1Codetext.barcode_type_rename_namesake`
-- Removed member `GS1DigitalLink.barcode_type_rename_namesake`
+- Removed property `GS1DigitalLink.barcode_type__rename__namesake`
+
+The names `Iso15416QualityInternal` and `IsoSymbolQualityInternal`, which did not refer to existing classes, have been removed from `aspose_barcode.recognition.__all__`. The statement `from aspose_barcode.recognition import *` no longer raises an `AttributeError`.
+
+#### USA Driving License Enums Added to the Public API
+
+The following enumerations can now be imported directly from the `aspose_barcode.complex_barcode` module:
+
+- `USADriveIdCountry`
+- `USADriveIdEyeColor`
+- `USADriveIdHairColor`
+- `USADriveIdSex`
 
 #### HanXinModes Enum Added to the Public API
 
-The `HanXinModes` enumeration, which represents the Han Xin Code encoding mode, is now part of the public API in the `aspose.barcode.generation` module. It is recommended to use `AUTO` with ASCII / Chinese characters or `UNICODE` for Unicode characters.
+The `HanXinModes` enumeration, which represents the Han Xin Code encoding mode, is now part of the public API in the `aspose_barcode.generation` module. It is recommended to use `AUTO` with ASCII / Chinese characters or `UNICODE` for Unicode characters.
+
+The `HanXinParameters.encode_mode` property still accepts members of the `HanXinEncodeMode` enumeration. The values of the two enumerations differ, so do not assign `HanXinModes` members to this property.
 
 **HanXinModes**
 
@@ -168,31 +186,29 @@ The `HanXinModes` enumeration, which represents the Han Xin Code encoding mode, 
 
 #### Fixed BarCodeConfidence Enum Values
 
-The members of the `BarCodeConfidence` enumeration were previously defined as strings. They are now defined as integers. If your code compared `BarCodeResult.confidence` with string values, update the comparison to use `BarCodeConfidence` members.
+The members of the `BarCodeConfidence` enumeration were previously defined as strings. They are now defined as integers. `BarCodeResult.confidence` still returns a `BarCodeConfidence` member, so comparisons with the enumeration members do not require changes. If your code uses `BarCodeResult.confidence.value` as a string, update it to use integers or `BarCodeConfidence` members.
 
 **BarCodeConfidence**
 
-- Changed value of `BarCodeConfidence.NONE` from string to integer `0`
-- Changed value of `BarCodeConfidence.MODERATE` from string to integer `80`
-- Changed value of `BarCodeConfidence.STRONG` from string to integer `100`
+- Changed value of `BarCodeConfidence.NONE` from string `"0"` to integer `0`
+- Changed value of `BarCodeConfidence.MODERATE` from string `"80"` to integer `80`
+- Changed value of `BarCodeConfidence.STRONG` from string `"100"` to integer `100`
 
 #### Fixed HanXinVersion Enum Values
 
 The `HanXinVersion.AUTO` and `HanXinVersion.VERSION_84` members were defined with a trailing comma, which made their values one-element tuples (`(0,)` and `(84,)`) instead of integers. Their values are now the integers `0` and `84`, consistent with the other members.
 
-### XML configuration compatibility changes (BARCODEJAVA-2526)
+In version 26.11, reading `HanXinParameters.version` with its default value raised a `ValueError`, and assigning `HanXinVersion.AUTO` or `HanXinVersion.VERSION_84` raised a `TypeError`. Both operations now work.
 
-**Breaking Change**
+### XML Import and Serialization Changes
 
-Following changes to the ECI encoding serialization format in the underlying Java library, XML configuration files generated by version 26.11 may require an update before they can be imported in version 26.12.
+#### Fixed BarcodeGenerator.import_from_xml()
 
-This change affects QR, Aztec, PDF417, and DotCode barcodes using certain ECI encoding values.
+In version 26.11, `BarcodeGenerator.import_from_xml(resource)` raised a `BarCodeException` for every XML file. The method now imports XML files exported by versions 26.11 and 26.12.
 
-Previously, these ECI encoding values were serialized as numeric values. Starting with version 26.12, the corresponding encoding names are expected during XML deserialization.
+#### ECI Encoding Names (BARCODEJAVA-2526)
 
-**Migration instructions**
-
-Applications using previously exported XML configuration files should replace the following numeric values with their corresponding encoding names in the affected `ECIEncoding` and `Pdf417MacroECIEncoding` XML elements:
+`BarcodeGenerator.export_to_xml(file_path)` now writes the following ECI encodings by name for QR, Aztec, PDF417, and DotCode barcodes. Version 26.11 wrote them as numbers.
 
 - `29` → `GB2312`
 - `31` → `GBK`
@@ -214,6 +230,8 @@ Updated XML format:
 <ECIEncoding>GBK</ECIEncoding>
 ~~~
 
-Alternatively, the affected XML configuration files can be regenerated using version 26.12.
+The same change applies to the `Pdf417MacroECIEncoding` XML element.
 
-XML configuration files generated by version 26.12 do not require any modifications.
+`BarcodeGenerator.import_from_xml(resource)` accepts both formats, so XML files exported by version 26.11 for these barcode types do not require an update.
+
+For Han Xin Code barcodes, version 26.11 wrote an empty `ECIEncoding` element for these encodings, and such files cannot be imported. Version 26.12 writes the encoding name. Export the affected Han Xin Code configurations again with version 26.12.
