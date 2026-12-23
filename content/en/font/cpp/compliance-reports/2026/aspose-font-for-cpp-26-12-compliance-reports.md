@@ -14,7 +14,9 @@ menuItemWithNoContent: false
 committed_by: "andrey.malokhovetskiy@aspose.com"
 ---
 
-
+![Security Rating](https://img.shields.io/badge/Security%20Rating-A-brightgreen?style=flat-square&logo=verizon)
+![CWE Top 25](https://img.shields.io/badge/CWE%20Top%2025-2025-blue?style=flat-square&logo=checkmarx)
+![OWASP Top 10](https://img.shields.io/badge/OWASP%20Top%2010-2025-blue?style=flat-square&logo=openaccess)
 
 ## This 26.12 C++ release includes the following transparency and audit artifacts:
 
@@ -26,6 +28,12 @@ committed_by: "andrey.malokhovetskiy@aspose.com"
 
 
 
+### Security Weakness Coverage (CWE & OWASP)
+
+| Report | HTML | PDF |
+|--------|------|-----|
+| CWE Top 25 (2025) | {{< compliance-file relpath="/compliance-reports/font/cpp/2026/26.12/aspose-font-cpp-26.12_cwe-top-25-2025.htm?t=1798033324" text="View HTML" >}} | {{< compliance-file relpath="/compliance-reports/font/cpp/2026/26.12/aspose-font-cpp-26.12_cwe-top-25-2025.pdf?t=1798033324" text="View PDF" >}} |
+| OWASP Top 10 (2025) | {{< compliance-file relpath="/compliance-reports/font/cpp/2026/26.12/aspose-font-cpp-26.12_owasp-top-10-2025.htm?t=1798033324" text="View HTML" >}} | {{< compliance-file relpath="/compliance-reports/font/cpp/2026/26.12/aspose-font-cpp-26.12_owasp-top-10-2025.pdf?t=1798033324" text="View PDF" >}} |
 
 
 ---
