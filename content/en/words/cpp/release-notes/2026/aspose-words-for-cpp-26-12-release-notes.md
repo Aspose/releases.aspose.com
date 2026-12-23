@@ -27,10 +27,10 @@ A comprehensive description of all classes, methods, and properties, along with 
 
 ## Major Features
 
-There are most notable improvements and fixes in this regular monthly release:
+The most notable improvements and fixes in this release are:
 
-- **Document Inspection & Privacy:** Introduced the `Document.RemoveDocumentInformation()` method and the `RemoveDocumentInformationType` enumeration, the counterpart of the Microsoft Word "Inspect Document" feature, to remove comments, revisions, personal information, document properties, custom XML data, headers and footers, hidden text and hidden shapes in a single call.
-- **SVG Export:** Added the `SvgTextOutputMode.UseWebFonts` mode that attaches document fonts to the output SVG via CSS `@font-face` rules, as separate files or embedded in Base64, in WOFF or TTF format, so text looks the same on any machine and stays selectable.
+- **Document Inspection & Privacy:** Use `Document::RemoveDocumentInformation` to remove comments, revisions, personal information, document properties, custom XML data, headers and footers, hidden text and hidden shapes. Combine `RemoveDocumentInformationType` flags with `|` to remove several categories in one call.
+- **SVG Export:** The new `SvgTextOutputMode::UseWebFonts` mode keeps text selectable and uses CSS `@font-face` rules to link to separate WOFF or TTF files or embed the fonts as Base64 data.
 - **PDF Export:** Implemented vector export of path gradient fills using PDF shading patterns.
 - **Text Layout & Rendering:** Imitated Microsoft Word logic for full justification of paragraphs and for tab stop positions, and fixed text wrapping, underline position, numbering and font selection issues during rendering.
 - **HTML Import:** Extended MsoHtml import with section borders and improved import of lists to match Microsoft Word.
@@ -47,7 +47,7 @@ There are most notable improvements and fixes in this regular monthly release:
 3. Incorrect line wrapping in a justified paragraph
 4. Tab stop position is incorrect after rendering.
 5. Implement path gradient fill export in vector form using shading pattern in PDF
-6. Consider adding RemovePersonalInformation method.
+6. Remove personal information from documents using `Document::RemoveDocumentInformation`.
 7. GdiRenderer: text antialiasing depends on text drawn earlier in the process (GDI+ font cache shared between scaled and unscaled text)
 8. An empty page disappears after conversion to PDF
 9. Text wrapping in SmartArt is incorrect.
