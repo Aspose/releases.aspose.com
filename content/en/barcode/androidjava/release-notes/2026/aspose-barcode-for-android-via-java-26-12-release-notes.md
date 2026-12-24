@@ -15,7 +15,7 @@ menuItemWithNoContent: false
 
 {{% alert color="primary" %}} 
 
-This page contains release notes information for [Aspose.BarCode for Android via Java 26.12](https://releases.aspose.com/barcode/androidjava/new-releases/aspose.barcode-for-android-via-java-26.12/).
+This page lists the changes in [Aspose.BarCode for Android via Java 26.12](https://releases.aspose.com/barcode/androidjava/new-releases/aspose.barcode-for-android-via-java-26.12/).
 
 {{% /alert %}} 
 ## All Changes
@@ -34,15 +34,15 @@ This page contains release notes information for [Aspose.BarCode for Android via
 
 ### Upgrading from 26.11
 
-This release includes breaking changes. Recompile applications and dependent libraries that use the changed APIs against Aspose.BarCode for Android via Java 26.12. Replacing the AAR alone can cause a `NoSuchMethodError`, for example when calling `QrParameters.setECIEncoding` or `HIBCPASCodetext.getRecords`.
+Recompile applications and dependent libraries that use the changed APIs against Aspose.BarCode for Android via Java 26.12. Replacing the AAR alone can cause a `NoSuchMethodError` when calling methods such as `QrParameters.setECIEncoding` or `HIBCPASCodetext.getRecords`. The Android AAR now exposes `com.aspose.barcode.generation.CMYKColor` under its documented name. This changes the binary signatures of the getters and setters for `CMYKBarColor`, `CMYKBackColor`, `CMYKCodetextColor`, `CMYKCaptionAboveColor`, and `CMYKCaptionBelowColor` in `PdfParameters`.
 
-If your code stores ECI or HIBC PAS values as integers, use `fromValue(int)` when calling the new API and `getValue()` when writing an integer. The existing numeric values are unchanged. Use the named constants directly where possible.
+If your code stores ECI or HIBC PAS values as integers, use `fromValue(int)` to convert them to enum constants and `getValue()` to convert them back. The numeric values are unchanged. Use `getValue()` instead of `ordinal()` when saving these values.
 
 ### ISO/IEC 15415 quality calculation for QR Code
 
-Aspose.BarCode for Android via Java 26.12 adds ISO/IEC 15415 quality calculation for QR Code during recognition. The results include an overall quality grade and individual grades for evaluating symbol quality.
+Aspose.BarCode for Android via Java 26.12 can calculate ISO/IEC 15415 quality grades for QR Codes during recognition. The results include an overall grade and grades for individual quality checks.
 
-Set `BarcodeSettings.setCalculateSymbolQuality(true)` to enable the calculation. Access the results through `BarCodeResult.getIsoSymbolQuality().getTwoDimensional()`, which returns an `Iso15415Quality` object.
+Call `reader.getBarcodeSettings().setCalculateSymbolQuality(true)` before reading barcodes. For each `BarCodeResult`, check whether `getIsoSymbolQuality()` returns a non-null result. Its `getTwoDimensional()` method returns an `Iso15415Quality` object when a 2D quality assessment is available.
 
 The `getGrade()` method provides the overall quality grade from 0 (lowest) to 4 (highest). Individual grades are available through `getDecode()`, `getSymbolContrast()`, `getModulation()`, `getFixedPatternDamage()`, `getGridNonuniformity()`, `getAxialNonuniformity()`, `getUnusedErrorCorrection()`, `getPrintGrowthX()`, and `getPrintGrowthY()`. The `getDetailedGrades()` method returns a `Map<String, Double>` containing additional check names and their grades, including symbology-specific checks.
 
@@ -50,48 +50,48 @@ The new QR Code quality APIs are in the `com.aspose.barcode.barcoderecognition` 
 
 **Example**
 
-The following example reads QR Codes from `qr-codes.png` and prints the available ISO/IEC 15415 quality grades.
+The following example reads QR Codes and prints their ISO/IEC 15415 quality grades. Pass the path to an image file that your Android app can read, such as `qr-codes.png`, to `printGrades`.
 
 ~~~ java
 import com.aspose.barcode.barcoderecognition.*;
 import java.util.Map;
 
 public class Iso15415QualityExample {
-    public static void main(String[] args) {
-        BarCodeReader reader = new BarCodeReader(
-            "qr-codes.png",
-            DecodeType.QR
-        );
+    public static void printGrades(String imagePath) {
+        BarCodeReader reader = new BarCodeReader(imagePath, DecodeType.QR);
+        try {
+            reader.getBarcodeSettings().setCalculateSymbolQuality(true);
 
-        reader.getBarcodeSettings().setCalculateSymbolQuality(true);
+            for (BarCodeResult result : reader.readBarCodes()) {
+                System.out.println("Barcode: " + result.getCodeText());
 
-        for (BarCodeResult result : reader.readBarCodes()) {
-            System.out.println("Barcode: " + result.getCodeText());
+                IsoSymbolQuality symbolQuality = result.getIsoSymbolQuality();
+                Iso15415Quality quality = symbolQuality == null
+                        ? null
+                        : symbolQuality.getTwoDimensional();
 
-            Iso15415Quality quality =
-                result.getIsoSymbolQuality() == null
-                    ? null
-                    : result.getIsoSymbolQuality().getTwoDimensional();
+                if (quality == null) {
+                    System.out.println("No 2D quality result is available.");
+                    continue;
+                }
 
-            if (quality == null) {
-                System.out.println("No 2D quality result is available.");
-                continue;
+                System.out.println("Overall grade: " + quality.getGrade());
+                System.out.println("Decode: " + quality.getDecode());
+                System.out.println("Symbol contrast: " + quality.getSymbolContrast());
+                System.out.println("Modulation: " + quality.getModulation());
+                System.out.println("Fixed pattern damage: " + quality.getFixedPatternDamage());
+                System.out.println("Grid nonuniformity: " + quality.getGridNonuniformity());
+                System.out.println("Axial nonuniformity: " + quality.getAxialNonuniformity());
+                System.out.println("Unused error correction: " + quality.getUnusedErrorCorrection());
+                System.out.println("Horizontal print growth: " + quality.getPrintGrowthX());
+                System.out.println("Vertical print growth: " + quality.getPrintGrowthY());
+
+                for (Map.Entry<String, Double> grade : quality.getDetailedGrades().entrySet()) {
+                    System.out.println(grade.getKey() + ": " + grade.getValue());
+                }
             }
-
-            System.out.println("Overall grade: " + quality.getGrade());
-            System.out.println("Decode: " + quality.getDecode());
-            System.out.println("Symbol contrast: " + quality.getSymbolContrast());
-            System.out.println("Modulation: " + quality.getModulation());
-            System.out.println("Fixed pattern damage: " + quality.getFixedPatternDamage());
-            System.out.println("Grid nonuniformity: " + quality.getGridNonuniformity());
-            System.out.println("Axial nonuniformity: " + quality.getAxialNonuniformity());
-            System.out.println("Unused error correction: " + quality.getUnusedErrorCorrection());
-            System.out.println("Horizontal print growth: " + quality.getPrintGrowthX());
-            System.out.println("Vertical print growth: " + quality.getPrintGrowthY());
-
-            for (Map.Entry<String, Double> grade : quality.getDetailedGrades().entrySet()) {
-                System.out.println(grade.getKey() + ": " + grade.getValue());
-            }
+        } finally {
+            reader.dispose();
         }
     }
 }
@@ -157,7 +157,7 @@ public class Iso15415QualityExample {
 - Changed return type of method com.aspose.barcode.generation.Pdf417Parameters.getMacroPdf417ECIEncoding() from int to ECIEncodings
 - Changed return type of method com.aspose.barcode.generation.QrParameters.getECIEncoding() from int to ECIEncodings
 
-The following methods in `com.aspose.barcode.component` also use `ECIEncodings` instead of `int`.
+The following UI methods in `com.aspose.barcode.component` now use `ECIEncodings` instead of `int`. The two `HanXinParametersUI` entries describe the Java source signatures. If the obfuscated Android AAR does not expose this class under its documented name, use `com.aspose.barcode.generation.HanXinParameters` to configure Han Xin encoding.
 
 - Changed method com.aspose.barcode.component.AztecParametersUI.setECIEncoding(int) to setECIEncoding(ECIEncodings)
 - Changed method com.aspose.barcode.component.DataMatrixParametersUI.setECIEncoding(int) to setECIEncoding(ECIEncodings)
@@ -176,58 +176,58 @@ The following methods in `com.aspose.barcode.component` also use `ECIEncodings` 
 
 **Breaking Change**
 
-Following the migration of `ECIEncodings` from integer constants to a native Java enum, the XML serialization format for certain ECI encoding values has changed.
+With the migration of `ECIEncodings` to a native Java enum, XML import now requires the exact enum constant name for each ECI encoding.
 
-XML configuration files generated by Aspose.BarCode for Android via Java 26.11 may require an update before they can be imported using `BarcodeGenerator.importFromXml()` in version 26.12.
+Before importing an XML configuration from version 26.11 with `BarcodeGenerator.importFromXml(String)` or `BarcodeGenerator.importFromXml(InputStream)` in 26.12, check the ECI values in the file.
 
-The following barcode symbologies are affected:
+In version 26.11, the following barcode symbologies could use numeric ECI values in exported XML.
 
 - QR
 - Aztec
 - PDF417
 - DotCode
 
-The following ECI encoding values are affected:
+Replace each of the following numeric values with the corresponding enum name, preserving capitalization.
 
-- `ECIEncodings.GB2312`
-- `ECIEncodings.GBK`
-- `ECIEncodings.UTF16LE`
-- `ECIEncodings.UTF32BE`
-- `ECIEncodings.UTF32LE`
-- `ECIEncodings.INVARIANT`
-- `ECIEncodings.BINARY`
+- `29` → `GB2312`
+- `31` → `GBK`
+- `33` → `UTF16LE`
+- `34` → `UTF32BE`
+- `35` → `UTF32LE`
+- `170` → `INVARIANT`
+- `899` → `BINARY`
 
-In version 26.11, these ECI encoding values were serialized as numeric values.
+Use only the constant name in XML. Omit the `ECIEncodings.` prefix.
 
-Example of the previous XML format:
+For example, a configuration exported by version 26.11 may contain the following element.
 
 ~~~ xml
 <ECIEncoding>31</ECIEncoding>
 ~~~
 
-Starting with version 26.12, the corresponding enum constant names are expected during XML deserialization.
+In version 26.12, use `<ECIEncoding>GBK</ECIEncoding>` for this value.
 
-Importing an existing XML configuration containing these numeric values may result in an `IllegalArgumentException` with a `No enum constant` error.
+Importing the numeric value `31` can cause an `IllegalArgumentException` with a `No enum constant` message.
 
-The same compatibility issue applies to the `Pdf417MacroECIEncoding` parameter.
+The same rule applies to `Pdf417MacroECIEncoding`. The Data Matrix and Han Xin importers also require an exact enum name when an `ECIEncoding` element is present.
 
 **Migration instructions**
 
-Applications using previously exported XML configurations should update the affected XML files by replacing numeric ECI encoding values with their corresponding `ECIEncodings` enum constant names.
+Check `ECIEncoding` and `Pdf417MacroECIEncoding` elements in existing files. Replace numeric values using the list above. If a value is empty, recover the intended encoding from the original barcode settings.
 
-The corresponding enum constant name can be obtained using the following Java code:
+Use `fromValue(int)` to look up the name for a known ECI number. The following expression returns `GBK`.
 
 ~~~ java
-String encodingName = ECIEncodings.fromValue(31).name();
+String encodingName = com.aspose.barcode.generation.ECIEncodings.fromValue(31).name();
 ~~~
 
-Alternatively, the affected XML configuration files can be regenerated using Aspose.BarCode for Android via Java 26.12.
+Alternatively, recreate the barcode settings in Aspose.BarCode for Android via Java 26.12 and export them to a new XML file.
 
-XML configuration files generated by version 26.12 are fully compatible with the updated ECI encoding serialization format.
+After importing the updated file, verify that the barcode settings use the intended ECI encoding.
 
 ### HIBCPASDataLocation and HIBCPASDataType migrated to native Java enums
 
-`com.aspose.barcode.complexbarcode.HIBCPASDataLocation` and `com.aspose.barcode.complexbarcode.HIBCPASDataType` are now native Java enums. Methods that accepted these values as `int` now accept the corresponding enum, and the corresponding getters return the enum. To convert an integer value to an enum constant, use `fromValue(int)`. To get the integer value, use `getValue()`.
+`com.aspose.barcode.complexbarcode.HIBCPASDataLocation` and `com.aspose.barcode.complexbarcode.HIBCPASDataType` are now native Java enums. The methods and constructor listed below use the corresponding enum in place of `int`. Use `fromValue(int)` to look up an enum constant and `getValue()` to retrieve its numeric value.
 
 **Added methods**
 
@@ -257,7 +257,7 @@ XML configuration files generated by version 26.12 are fully compatible with the
 
 ### Mailmark class property naming
 
-The mail class property of Mailmark codetext classes is now available through `getMailClass()` and `setMailClass(String)`. The previous accessors are marked as deprecated. Use the new methods instead.
+Use `getMailClass()` and `setMailClass(String)` to read and set the mail class in `MailmarkCodetext` and `Mailmark2DCodetext`. The previous accessors are deprecated.
 
 **Added methods**
 
