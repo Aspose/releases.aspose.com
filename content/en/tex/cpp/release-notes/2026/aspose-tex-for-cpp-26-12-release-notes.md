@@ -18,7 +18,7 @@ menuItemWithNoContent: false
 
 ### Behavior changes
 
-- TeX code that reads `\time` now gets minutes since midnight (0–1439). Documents or macros that converted the previous value from seconds must be updated.
+- TeX code that reads `\time` now gets minutes since midnight (0-1439). Documents or macros that converted the previous value from seconds must be updated.
 
 
 You can consult Aspose.TeX for C++ [API reference](https://reference.aspose.com/tex/cpp/) for documentation.
