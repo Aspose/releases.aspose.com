@@ -122,6 +122,7 @@ public class Iso15415QualityExample {
 - Added method com.aspose.barcode.barcoderecognition.Iso15415Quality.getPrintGrowthY()
 - Added method com.aspose.barcode.barcoderecognition.Iso15415Quality.setPrintGrowthY(double)
 - Added method com.aspose.barcode.barcoderecognition.Iso15415Quality.getDetailedGrades()
+- Removed method com.aspose.barcode.complexbarcode.GS1DigitalLink.getBarcodeType_Rename_Namesake() (use getBarcodeType() instead).
 
 ### ECIEncodings migrated to a native Java enum
 
