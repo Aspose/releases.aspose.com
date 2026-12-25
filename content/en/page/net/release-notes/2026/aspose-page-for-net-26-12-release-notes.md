@@ -62,8 +62,14 @@ The predefined ICC profiles can be freely distributed according to Adobe "Color 
 
 |**Key**|**Summary**|**Category**|
 | :- | :- | :- |
-|PAGENET-938|Add possibility to assign ICC profile for CMYK -> RGB colors conversion in API|Feature|
+|PAGENET-66|EPS to PDF - API is generating blank PDF|Bug|
+|PAGENET-78|Exception when trying to convert Adobe Illustrator EPS to PNG|Bug|
+|PAGENET-84|Fix rendering of text to image in PAGEJAVA-65-67 testdata files|Bug|
+|PAGENET-106|Fix conversion of resulting PDF document to images|Bug|
+|PAGENET-743|PS to PDF: "minus" sign is not rendered|Bug|
 |PAGENET-739|PS to PDF: not all pages are converted|Bug|
+|PAGENET-771|FIPs Compliant Aspose.Page .NET|Bug|
+|PAGENET-938|Add possibility to assign ICC profile for CMYK -> RGB colors conversion in API|Feature|
 
 ## **Public API and Backwards Incompatible Changes**
  ### **Added APIs**
