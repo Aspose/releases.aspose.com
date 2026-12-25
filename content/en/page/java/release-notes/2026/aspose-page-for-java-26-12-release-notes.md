@@ -61,6 +61,8 @@ The predefined ICC profiles can be freely distributed according to Adobe "Color 
 
 |**Key**|**Summary**|**Category**|
 | :- | :- | :- |
+|PAGEJAVA-279|How to set custom size on Png while conversion of Xps document to Png|Enhancement|
+|PAGEJAVA-283|EPS images converted to PNG are distorted|Bug|
 
 ## **Public API and Backwards Incompatible Changes**
  ### **Added APIs**
