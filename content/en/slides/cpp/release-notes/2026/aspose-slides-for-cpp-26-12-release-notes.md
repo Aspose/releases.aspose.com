@@ -30,7 +30,7 @@ This page contains release notes for [Aspose.Slides for C++ 26.12](https://www.n
 ## Other Improvements and Changes
 |**Key**|**Summary**|**Category**|**Related Documentation**|
 | :- | :- | :- | :- |
-|SLIDESCPP-XXXX|Use Aspose.Slides for .NET 26.12 features|Enhancement|<https://releases.aspose.com/slides/net/release-notes/2026/aspose-slides-for-net-26-12-release-notes/>|
+|SLIDESCPP-4174|Use Aspose.Slides for .NET 26.12 features|Enhancement|<https://releases.aspose.com/slides/net/release-notes/2026/aspose-slides-for-net-26-12-release-notes/>|
 
 ## Public API Changes
 
