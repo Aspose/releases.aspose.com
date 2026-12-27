@@ -2,13 +2,15 @@
 id: "compliance-reports"
 linktitle: "Compliance Reports"
 title: "Compliance Reports"
-productName: "Aspose.Page for C++"
+productName: "Aspose.PUB for C++"
 weight: 99
-description: "Explore Aspose.Page for C++ compliance reports featuring SonarQube security analysis, SBOMs in CycloneDX and SPDX formats, and vulnerability assessments based on CWE Top 25 and OWASP Top 10—designed to support secure cpp development and regulatory transparency."
+description: "Explore Aspose.PUB for C++ compliance reports featuring SonarQube security analysis, SBOMs in CycloneDX and SPDX formats, and vulnerability assessments based on CWE Top 25 and OWASP Top 10—designed to support secure cpp development and regulatory transparency."
 type: "repository"
-layout: "releases"
+layout: "compliance-reports"
+latest_reports: "2026/aspose-pub-for-cpp-26-12-compliance-reports"
 hideChildren: false
 toc: false
 family_listing_page_title: "Compliance Reports"
 committed_by: "andrey.malokhovetskiy@aspose.com"
 ---
+
