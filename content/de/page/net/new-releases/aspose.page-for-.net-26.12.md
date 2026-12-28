@@ -6,12 +6,12 @@ keywords: ""
 page_type: single_release_page
 folder_link: "/page/net/new-releases/aspose.page-for-.net-26.12/"
 folder_name: "Aspose.Page für .NET 26.12"
-download_link: "/page/net/new-releases/aspose.page-for-.net-26.12/a4d329bcee32f23392c9078ec2a7e27a-1-16540"
+download_link: "/page/net/new-releases/aspose.page-for-.net-26.12/943a5fbe5aec12974da6a0c01f8638cf-7-16540"
 download_text: "Download"
 intro_text: "Es enthält den Windows-Installer für Aspose.Page für .NET 26.12."
 image_link: "/resources/img/msi-icon.png"
-download_count: " 22/12/2026 Downloads: 1  Views: 1 "
-file_size: "File Size: 32.12MB"
+download_count: " 22/12/2026 Downloads: 50  Views: 1 "
+file_size: "File Size: 32.08MB"
 parent_path: "page/net"
 section_parent_path: "page/net"
 
@@ -24,19 +24,19 @@ weight: 235
 {{< Releases/ReleasesWapper >}}
   {{< Releases/ReleasesHeading H2txt="Aspose.Page für .NET 26.12" imagelink="/resources/img/msi-icon.png">}}
   {{< Releases/ReleasesButtons >}}
-    {{< Releases/ReleasesSingleButtons text="Download" link="/page/net/new-releases/aspose.page-for-.net-26.12/a4d329bcee32f23392c9078ec2a7e27a-1-16540" >}}
+    {{< Releases/ReleasesSingleButtons text="Download" link="/page/net/new-releases/aspose.page-for-.net-26.12/943a5fbe5aec12974da6a0c01f8638cf-7-16540" >}}
     {{< Releases/ReleasesSingleButtons text="Support Forum" link="https://forum.aspose.com/c/page" >}}
   {{< Releases/ReleasesButtons >}}
   {{< Releases/ReleasesFileArea >}}
     {{< Releases/ReleasesHeading h4txt="Dateidetails">}}
     {{< Releases/ReleasesDetailsUl >}}
       {{< Common/li >}} Downloads: {{< /Common/li >}}
-      {{< Common/li class="downloadcount" id="dwn-update-a4d329bcee32f23392c9078ec2a7e27a-1-16540" >}} 1 {{< /Common/li >}}
+      {{< Common/li class="downloadcount" id="dwn-update-943a5fbe5aec12974da6a0c01f8638cf-7-16540" >}} 50 {{< /Common/li >}}
       {{< Common/li >}} Dateigröße: {{< /Common/li >}}
-      {{< Common/li id="size-update-a4d329bcee32f23392c9078ec2a7e27a-1-16540" >}} 32.12MB {{< /Common/li >}}
+      {{< Common/li id="size-update-943a5fbe5aec12974da6a0c01f8638cf-7-16540" >}} 32.08MB {{< /Common/li >}}
 
       {{< Common/li >}} Datum hinzugefügt: {{< /Common/li >}}
-      {{< Common/li id="added-update-a4d329bcee32f23392c9078ec2a7e27a-1-16540" >}}22/12/2026 {{< /Common/li >}}
+      {{< Common/li id="added-update-943a5fbe5aec12974da6a0c01f8638cf-7-16540" >}}22/12/2026 {{< /Common/li >}}
     {{< /Releases/ReleasesDetailsUl >}}
 
   {{< Releases/ReleasesFileFeatures >}}
