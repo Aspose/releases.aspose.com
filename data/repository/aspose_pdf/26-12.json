@@ -1,0 +1,26 @@
+{
+  "groupId" : "com.aspose",
+  "artifactId" : "aspose-pdf",
+  "id" : "26-12",
+  "packageFiles" : [ {
+    "size" : "153 MB",
+    "name" : "aspose-pdf-26.12-java.zip"
+  }, {
+    "size" : "7 MB",
+    "name" : "aspose-pdf-26.12-javadoc.jar",
+    "classifier" : "javadoc"
+  }, {
+    "size" : "145 MB",
+    "name" : "aspose-pdf-26.12-tomee.jar",
+    "classifier" : "tomee"
+  }, {
+    "size" : "145 MB",
+    "name" : "aspose-pdf-26.12.jar"
+  }, {
+    "size" : "393 bytes",
+    "name" : "aspose-pdf-26.12.pom"
+  } ],
+  "releasehDate" : "2026-12-30T14:00:50+00:00",
+  "version" : "26.12",
+  "ReleaseNotes" : "https://releases.aspose.com/pdf/java/release-notes/2026/aspose-pdf-for-java-26-12-release-notes/"
+}
