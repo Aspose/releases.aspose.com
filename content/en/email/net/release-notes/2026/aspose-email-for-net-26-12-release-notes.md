@@ -22,10 +22,9 @@ This page contains release notes information for Aspose.Email for .NET 26.12
 | :- | :- | :- |
 |EMAILNET-41912|Implement OLM format file writer|Feature|
 |EMAILNET-41941|Implement NSF folder enumeration and reading|Feature|
-|EMAILNET-41943|Provide creating/saving MapiJournal item from/to ics format.|Feature|
-|EMAILNET-41921|Add asynchronous methods to TgzBackupBuilder.|Enhancement|
+|EMAILNET-41921|Add asynchronous methods to TgzBackupBuilder|Enhancement|
 |EMAILNET-41933|Add MapiTask.ProductId and preserve PRODID in MapiTask.FromVTodo|Enhancement|
-|EMAILNET-41929|Issue with nested folders when exporting to Zimbra.|Bug|
+|EMAILNET-41929|Issue with nested folders when exporting to Zimbra|Bug|
 
 ## New Features and Enhancements
 
