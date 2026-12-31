@@ -8,6 +8,10 @@
     "classifier" : "javadoc"
   }, {
     "size" : "3 MB",
+    "name" : "aspose-3d-26.12.0-jdk8.jar",
+    "classifier" : "jdk8"
+  }, {
+    "size" : "3 MB",
     "name" : "aspose-3d-26.12.0.jar"
   }, {
     "size" : "558 bytes",
