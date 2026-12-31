@@ -45,38 +45,9 @@ Items are written to the storage straight away, so they don't build up in memory
 
 #### New API
 
-```csharp
-public class OlmStorageWriter : IDisposable
-{
-    public OlmStorageWriter(string fileName);
-    public OlmStorageWriter(string fileName, bool createDefaultFolders);
-    public OlmStorageWriter(Stream stream);
-    public OlmStorageWriter(Stream stream, bool createDefaultFolders);
 
-    public static OlmStorageWriter Create(string fileName);
-    public static OlmStorageWriter Create(Stream stream);
-    public static OlmStorageWriter Open(string fileName);
-    public static OlmStorageWriter Open(string fileName, string outputFileName);
-    public static OlmStorageWriter Open(Stream stream);
+- `class OlmStorageWriter`
 
-    public IList<string> GetFolders();
-    public bool FolderExists(string folderPath);
-    public string CreateFolder(string folderPath);
-    public string CreateFolder(string parentPath, string name);
-
-    public string AddMessage(string folderPath, MapiMessage message);
-    public string AddMessage(string folderPath, MailMessage message);
-    public string AddMessage(string folderPath, MailMessage message, bool isRead);
-    public IList<string> AddMessages(string folderPath, IEnumerable<MapiMessage> messages);
-    public IList<string> AddMessages(string folderPath, IEnumerable<MailMessage> messages);
-
-    public void AddCategory(string name, string color);
-    public IList<OlmItemCategory> GetCategories();
-
-    public void Close();
-    public void Dispose();
-}
-```
 
 The `AddMessage` methods return the entry ID of the added item. You can pass this ID to `OlmStorage.ExtractMapiMessage(string)` later.
 
@@ -152,47 +123,17 @@ using (var writer = new OlmStorageWriter(stream))
 
 ### Provide new methods to NotesStorageFacility class
 
-The `NotesStorageFacility` class, used to read IBM/HCL Notes NSF databases, has new methods. They let you count the items in a database, get its folder structure, read the messages of a single folder, and extract a message by its note ID.
+The `NotesStorageFacility` class, used to read IBM/HCL Notes NSF databases, has new methods. They let you count the items in a database, get its folder structure, and read the messages of a single folder.
 
 The new `NsfFolder` class represents a folder in the database. In Notes, a folder is a view note whose `$Flags` item contains the letter `F`. "All Documents" and "Sent" in a mail database are usually views with a selection formula rather than real folders, so they may not be listed.
 
 #### New API
 
-```csharp
-public class NotesStorageFacility : IDisposable
-{
-    // Number of items (mail messages, calendar entries and other data documents) in the database.
-    // This is exactly how many messages EnumerateMessages() returns.
-    public int GetTotalItemsCount();
-
-    // Messages of the specified folder.
-    public IEnumerable<MailMessage> EnumerateMessages(NsfFolder folder);
-
-    // Folders of the database, ordered by name, with Parent and SubFolders set for nested folders.
-    public IEnumerable<NsfFolder> EnumerateFolders();
-
-    // The folder with this name or path (case-insensitive), or null if not found.
-    public NsfFolder GetFolder(string nameOrPath);
-
-    // Extracts a message by its note ID.
-    public MailMessage ExtractMessage(int noteId);
-}
-
-public sealed class NsfFolder
-{
-    public string Name { get; }
-    public string FullPath { get; }
-    public string DesignTitle { get; }
-    public int NoteId { get; }
-    public string NoteIdHex { get; }
-    public IList<int> DocumentIds { get; }
-    public int ItemsCount { get; }
-    public IList<int> DeletedStillListed { get; }
-    public NsfFolder Parent { get; }
-    public IList<NsfFolder> SubFolders { get; }
-    public bool IsSystemFolder { get; }
-}
-```
+- `NotesStorageFacility.GetTotalItemsCount()` - Number of items (mail messages, calendar entries and other data documents) in the database.
+- `NotesStorageFacility.EnumerateMessages(NsfFolder folder)` - Messages of the specified folder.
+- `NotesStorageFacility.EnumerateFolders()` - Folders of the database, ordered by name, with Parent and SubFolders set for nested folders.
+- `NotesStorageFacility.GetFolder(string nameOrPath)` - The folder with this name or path (case-insensitive), or null if not found.
+- `class NsfFolder`
 
 #### Code examples
 
@@ -208,7 +149,7 @@ using (var nsf = new NotesStorageFacility("mailbox.nsf"))
 }
 ```
 
-Read the messages of a folder, then extract one message by its note ID:
+Find a folder and read its messages:
 
 ```csharp
 using (var nsf = new NotesStorageFacility("mailbox.nsf"))
@@ -217,14 +158,13 @@ using (var nsf = new NotesStorageFacility("mailbox.nsf"))
     NsfFolder inbox = nsf.GetFolder("Inbox");
     if (inbox != null)
     {
-        foreach (MailMessage message in nsf.EnumerateMessages(inbox).Take(10))
-            Console.WriteLine(message.Subject);
+        Console.WriteLine($"{inbox.FullPath}: {inbox.ItemsCount} items");
 
-        // Extract a single message by its note ID
-        if (inbox.DocumentIds.Count > 0)
+        int index = 0;
+        foreach (MailMessage message in nsf.EnumerateMessages(inbox).Take(10))
         {
-            MailMessage first = nsf.ExtractMessage(inbox.DocumentIds[0]);
-            first.Save("first.eml");
+            Console.WriteLine(message.Subject);
+            message.Save($"message{++index}.eml");
         }
     }
 }
@@ -238,13 +178,7 @@ A new `MapiTask.ProductId` property gets or sets the identifier of the product t
 
 #### New API
 
-```csharp
-public class MapiTask : MapiMessageItemBase
-{
-    // Gets or sets the identifier of the product that created the calendar item.
-    public string ProductId { get; set; }
-}
-```
+- `MapiTask.ProductId` - Gets or sets the identifier of the product that created the calendar item.
 
 #### Code examples
 
@@ -275,16 +209,9 @@ Both methods support cancellation. If the operation is cancelled, the partly wri
 
 #### New API
 
-```csharp
-public static class TgzBackupBuilder
-{
-    public static Task<BuildResult> BuildAsync(string inputDirectory, string outputArchive, string rootFolderName,
-        CancellationToken cancellationToken = default(CancellationToken));
+- `TgzBackupBuilder.BuildAsync(string inputDirectory, string outputArchive, string rootFolderName,CancellationToken cancellationToken = default(CancellationToken))`
 
-    public static Task<BuildResult> BuildAsync(Stream mboxStream, string outputArchive, string rootFolderName,
-        CancellationToken cancellationToken = default(CancellationToken));
-}
-```
+- `TgzBackupBuilder.BuildAsync(Stream mboxStream, string outputArchive, string rootFolderName,CancellationToken cancellationToken = default(CancellationToken))`
 
 #### Code examples
 
@@ -325,55 +252,4 @@ using (var cts = new CancellationTokenSource())
         Console.WriteLine("Cancelled, archive exists: " + File.Exists("cancelled.tgz"));
     }
 }
-```
-
-### Provide creating/saving MapiJournal item from/to ics format
-
-You can now save `MapiJournal` items to the iCalendar (ICS) format and load them from it. A journal entry is written as a `VJOURNAL` component. This makes it possible to exchange Outlook journal items with calendar applications and services that support iCalendar, and to convert between ICS and MSG.
-
-#### New API
-
-```csharp
-public enum JournalSaveFormat
-{
-    Msg, // Outlook message (.msg)
-    Ics  // iCalendar (.ics) with a VJOURNAL
-}
-
-public sealed class MapiJournal : MapiMessageItemBase
-{
-    public void Save(string filePath, JournalSaveFormat saveFormat);
-    public void Save(Stream stream, JournalSaveFormat saveFormat);
-
-    public static MapiJournal FromVJournal(string filePath);
-    public static MapiJournal FromVJournal(string filePath, bool detectEncoding);
-    public static MapiJournal FromVJournal(Stream stream);
-    public static MapiJournal FromVJournal(Stream stream, bool detectEncoding);
-}
-```
-
-The `detectEncoding` parameter detects the encoding of the data from its byte order mark (BOM).
-
-#### Code examples
-
-Create a journal entry and save it to ICS:
-
-```csharp
-var journal = new MapiJournal("Phone call", "Discussed the release plan", "Phone call", "Phone call");
-journal.StartTime = new DateTime(2026, 12, 1, 10, 0, 0);
-journal.EndTime = journal.StartTime.AddMinutes(30);
-
-// Save as iCalendar with a VJOURNAL component
-journal.Save("journal.ics", JournalSaveFormat.Ics);
-```
-
-Load a journal entry from ICS and convert it to MSG:
-
-```csharp
-MapiJournal loaded = MapiJournal.FromVJournal("journal.ics");
-Console.WriteLine($"{loaded.Subject}, {loaded.StartTime:yyyy-MM-dd HH:mm}"); // Phone call, 2026-12-01 10:00
-Console.WriteLine(loaded.Body);                                             // Discussed the release plan
-
-// Convert to MSG
-loaded.Save("journal.msg", JournalSaveFormat.Msg);
 ```
