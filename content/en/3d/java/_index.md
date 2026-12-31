@@ -79,6 +79,7 @@ enable_ldjson: true
 ldjson_path: "ld_json/en/3d/java/ld-json.html"
 dataFolder: aspose_3d
 packages_refs:
+- "26-12-0"
 - "23-12-0"
 - "23-11-1"
 - "23-11-0"

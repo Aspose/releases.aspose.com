@@ -1,0 +1,19 @@
+{
+  "groupId" : "com.aspose",
+  "artifactId" : "aspose-3d",
+  "id" : "26-12-0",
+  "packageFiles" : [ {
+    "size" : "1 MB",
+    "name" : "aspose-3d-26.12.0-javadoc.jar",
+    "classifier" : "javadoc"
+  }, {
+    "size" : "3 MB",
+    "name" : "aspose-3d-26.12.0.jar"
+  }, {
+    "size" : "558 bytes",
+    "name" : "aspose-3d-26.12.0.pom"
+  } ],
+  "releasehDate" : "2026-12-31T09:20:54+00:00",
+  "version" : "26.12.0",
+  "ReleaseNotes" : "https://releases.aspose.com/3d/java/release-notes/2026/aspose-3d-for-java-26-12-0-release-notes/"
+}
