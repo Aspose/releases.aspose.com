@@ -29,19 +29,19 @@ committed_by: "lex.chou@aspose.com"
 
 ### Software Bill of Materials (SBOM)
 
-- {{< compliance-file relpath="/compliance-reports/3d/java/2026/26.12/aspose-3d-java-26.12_all_sboms.zip?t=1798616925" text="Download All SBOMs (ZIP)" download="true" >}} - 18.8 KB - *Last updated: December 30, 2026, 7:48 AM UTC*
+- {{< compliance-file relpath="/compliance-reports/3d/java/2026/26.12/aspose-3d-java-26.12_all_sboms.zip?t=1798768936" text="Download All SBOMs (ZIP)" download="true" >}} - 18.8 KB - *Last updated: January 1, 2027, 2:02 AM UTC*
 
 | Platform | CycloneDX JSON | CycloneDX XML | SPDX JSON | SPDX XML |
 |----------|----------------|---------------|-----------|----------|
-| Java 8+ | {{< compliance-file relpath="/compliance-reports/3d/java/2026/26.12/aspose-3d-java-26.12-java8_sbom-CycloneDX.json?t=1798616925" text="View JSON" >}} | {{< compliance-file relpath="/compliance-reports/3d/java/2026/26.12/aspose-3d-java-26.12-java8_sbom-CycloneDX.xml?t=1798616925" text="View XML" >}} | {{< compliance-file relpath="/compliance-reports/3d/java/2026/26.12/aspose-3d-java-26.12-java8_sbom-SPDX.json?t=1798616925" text="View JSON" >}} | {{< compliance-file relpath="/compliance-reports/3d/java/2026/26.12/aspose-3d-java-26.12-java8_sbom-SPDX.xml?t=1798616925" text="View XML" >}} |
+| Java 8+ | {{< compliance-file relpath="/compliance-reports/3d/java/2026/26.12/aspose-3d-java-26.12-java8_sbom-CycloneDX.json?t=1798768936" text="View JSON" >}} | {{< compliance-file relpath="/compliance-reports/3d/java/2026/26.12/aspose-3d-java-26.12-java8_sbom-CycloneDX.xml?t=1798768936" text="View XML" >}} | {{< compliance-file relpath="/compliance-reports/3d/java/2026/26.12/aspose-3d-java-26.12-java8_sbom-SPDX.json?t=1798768936" text="View JSON" >}} | {{< compliance-file relpath="/compliance-reports/3d/java/2026/26.12/aspose-3d-java-26.12-java8_sbom-SPDX.xml?t=1798768936" text="View XML" >}} |
 
 
 ### Security Weakness Coverage (CWE & OWASP)
 
 | Report | HTML | PDF |
 |--------|------|-----|
-| CWE Top 25 (2024) | {{< compliance-file relpath="/compliance-reports/3d/java/2026/26.12/aspose-3d-java-26.12_cwe-top-25-2024.htm?t=1798616930" text="View HTML" >}} | {{< compliance-file relpath="/compliance-reports/3d/java/2026/26.12/aspose-3d-java-26.12_cwe-top-25-2024.pdf?t=1798616930" text="View PDF" >}} |
-| OWASP Top 10 (2021) | {{< compliance-file relpath="/compliance-reports/3d/java/2026/26.12/aspose-3d-java-26.12_owasp-top-10-2021.htm?t=1798616935" text="View HTML" >}} | {{< compliance-file relpath="/compliance-reports/3d/java/2026/26.12/aspose-3d-java-26.12_owasp-top-10-2021.pdf?t=1798616935" text="View PDF" >}} |
+| CWE Top 25 (2024) | {{< compliance-file relpath="/compliance-reports/3d/java/2026/26.12/aspose-3d-java-26.12_cwe-top-25-2024.htm?t=1798768941" text="View HTML" >}} | {{< compliance-file relpath="/compliance-reports/3d/java/2026/26.12/aspose-3d-java-26.12_cwe-top-25-2024.pdf?t=1798768941" text="View PDF" >}} |
+| OWASP Top 10 (2021) | {{< compliance-file relpath="/compliance-reports/3d/java/2026/26.12/aspose-3d-java-26.12_owasp-top-10-2021.htm?t=1798768945" text="View HTML" >}} | {{< compliance-file relpath="/compliance-reports/3d/java/2026/26.12/aspose-3d-java-26.12_owasp-top-10-2021.pdf?t=1798768946" text="View PDF" >}} |
 
 
 ---
